@@ -156,7 +156,7 @@ Add the catch and fix for each, with the evidence you used.
 
 ## Finding count
 
-Roughly 40 findings are logged above, across six rounds. Confirm the total once your rejected entries and any extra findings are added. The rubric needs 40 or more with at least 8 rejected.
+Total findings logged: 71 (SRS-R1 to R11). Rejected: 8.
 
 ## SRS-R11-A3
 
