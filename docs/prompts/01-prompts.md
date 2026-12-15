@@ -158,3 +158,63 @@ Rules:
 
 Stop after the table and wait for my decision.
 ```
+
+## Architecture — docs/02-architecture.md
+
+```
+Fill docs/02-architecture.md. Do not edit any other file.
+
+Sections:
+1. Context diagram: a simple text or Mermaid diagram of the browser, the UI (practicesoftwaretesting.com), the API (api.practicesoftwaretesting.com), and the external postcode lookup service. Mark the postcode service as an external dependency [verify].
+2. Endpoint table: one row per path and method in docs/evidence/openapi.json with columns Method | Path | Operation ID | Auth required | SRS ID. Auth required is "yes" only if the operation has a security entry. SRS ID is the covering requirement from docs/01-srs.md, or "none (gap)", or "out of scope (admin)". Do not invent IDs.
+3. Auth flow: describe the token flow from POST /users/login (access_token, Bearer, expires_in) and GET /users/refresh, and which endpoints require the bearer token. Reference FR-AUTH-01 and API-01.
+4. Test seams: the points where tests can observe or control behaviour, such as the API endpoints, the login token, the cart ID, and the postcode lookup query parameters. Cite the SRS IDs.
+5. Testability risks: at least 5 risks, each with the affected SRS IDs and a mitigation. Include the shared demo data, the undocumented rejection statuses on POST /messages, the welcome02 password reset, the UI/API password-length conflict, and the unrun payment and order endpoints.
+
+Rules:
+- Do not invent endpoints, fields, status codes or SRS IDs.
+- Mark any unconfirmed statement [verify].
+- Report the endpoint row count and the number of risks, then stop and wait for my approval before saving.
+```
+
+## Data model — docs/03-data-model.md
+
+```
+ill docs/03-data-model.md. Do not edit any other file.
+
+1. Level-0 DFD: the system as one process, with the Guest, Registered customer and Payment/postcode external entities, and the main data flows.
+2. Level-1 DFD: at least 5 processes (for example authentication, catalog, cart, checkout and invoicing, account, contact) and at least 4 data stores (for example users, products, carts, invoices, messages). Use only schemas named in openapi.json.
+3. ER model: 6 entities from the spec's schemas (for example User, Product, Cart, Invoice, InvoiceLine, Favorite, Message, Brand, Category), with primary keys, foreign keys and cardinalities (1:N, N:M). Derive each relation from a field in the spec, such as invoicelines.product_id.
+4. Test ideas: at least 10, each citing SRS IDs.
+
+Rules:
+- Do not invent entities, fields or relations not in openapi.json. Mark anything inferred as [verify].
+- Report the entity count, process count, store count and test-idea count, then stop and wait for my approval before saving.
+```
+
+Spot-check the entity list against the spec's schema names and the relations against the `_id` fields,
+
+## Data-model schema validation — docs/03-data-model.md
+
+```
+Edit only docs/03-data-model.md. Do not change any other file or section structure.
+
+Check every schema name used in the diagrams and tables against components.schemas in docs/evidence/openapi.json, and correct any that do not exist.
+
+Specifically:
+1. In the Level-1 DFD, verify each data-store label and flow label. Remove any schema name that is not in components.schemas. Do not replace it with a name you have not checked.
+2. Confirm CartItemResponse exists in components.schemas. If it exists, keep it; if it does not, remove it.
+3. Rename the data store D6 to "D6 Contact schemas" so it is clearly a schema group rather than a single store, or remove it if it does not map to a database-style store.
+4. In section 4, keep test ideas 11 to 13 with "[verify]" wording, and do not describe any of them as covered or executed.
+5. Keep the counts line accurate after your edits. Recount processes, data stores, entities and test ideas and update the counts.
+
+Do not invent new entities, fields, relations or SRS IDs. Mark anything you cannot confirm in the spec as [verify].
+
+When finished, list every change you made as a bullet list, then stop and wait for my approval before saving.
+```
+
+## Prompt archive update
+
+```
+check the prompts file and update it with the prompts i gave after the last prompt recorded
+```
