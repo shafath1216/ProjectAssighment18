@@ -218,3 +218,219 @@ When finished, list every change you made as a bullet list, then stop and wait f
 ```
 check the prompts file and update it with the prompts i gave after the last prompt recorded
 ```
+
+## Subsequent prompts — interfaces, evidence, ADRs, compliance, and QA strategy
+
+### Interfaces — docs/04-interfaces.md
+
+```
+Fill docs/04-interfaces.md. Do not edit any other file.
+
+Section 1: at least 15 interfaces, IF-01 onward. Each interface is one endpoint or one integration point taken from docs/evidence/openapi.json. Columns:
+| ID | Method and path | Request | Response | Auth | Error cases | Contract test | SRS IDs |
+
+Rules:
+- Request and Response name the schema from components.schemas (for example UserRequest, UserResponse). Do not invent fields.
+- Auth is "bearer" only where the operation has a security entry in openapi.json; otherwise "none".
+- Error cases list only status codes documented for that operation in openapi.json. Do not add codes the spec does not list.
+- Contract test is a one-line assertion (status code, required response field), not a full test.
+- SRS IDs must exist in docs/01-srs.md. Use "none (gap)" if no requirement covers it.
+- The postcode lookup and payment interfaces are external dependencies; mark them [verify].
+
+Section 2: one line per interface stating which Playwright or API test layer will cover it (UI or API).
+Section 3: a short list of error handling expectations, each citing an SRS ID.
+
+Report the interface count, then stop and wait for my approval before saving.
+```
+
+### Interface review corrections
+
+```
+1. IF-04 cites FR-CAT-22 and FR-CAT-23 for `GET /brands`. Those rows are about the catalog brand filter, not the brands endpoint. Mark the SRS ID as `none (gap)` or cite the filter rows with a note that they consume brands indirectly.
+2. IF-15 and IF-17 are marked "none (gap)", which is honest. Keep them, since the rubric checks for gaps.
+3. IF-20 cites FR-CON-10, 11 and 13 for the contract test, but the test only asserts `success: true` on a valid submission. Those rows test rejection, which this interface doesn't assert. Remove them from the SRS ID column or add a note.
+4. Error codes: IF-01 lists `400`, but that's from the shared `Invalid or expired token` response on the path. Mark it `[verify]`, the same way FR-AUTH-04 is marked.
+5. Section 2 is a list of layers, not tests. It's acceptable, but the B-phase will expect a Playwright or API test per interface, so keep it as a plan.
+```
+
+### A7 — Initial read-only browser evidence
+
+```
+Using browser automation, check only these read-only items on https://practicesoftwaretesting.com and https://api.practicesoftwaretesting.com. Do not click Login, Submit, Add to cart, Place order, Save or any button that changes data. Do not enter real credentials.
+
+For each item, save a screenshot to docs/evidence/a7-<ID>.png and record: URL, exact visible text, and any HTTP status seen in the network panel. Write the results to docs/evidence/a7-results.md in a table with columns Item | Expected (SRS) | Observed | Screenshot | Match or difference. Do not edit docs/01-srs.md.
+
+Items: FR-CAT-17 (search for nonexistentxyz999), FR-AUTH-28 (6-character password on /auth/register, after typing it, not submitting), FR-CHK-23 (Check payment state with empty Credit Card fields at checkout step 4), FR-ACC-15 (open /account as a guest), FR-CAT-42 (toast text, only if reachable without writing data; otherwise mark Not run).
+```
+
+### A7 — Evidence review and additional read-only checks
+
+```
+What the results show
+
+- Match (2): FR-CAT-17 and FR-ACC-15. These can have their [verify] tags removed in SRS v1.2.
+- Partial (1): FR-AUTH-28. The visible minimum is 8 characters, which supports the API rule. Submission rejection was not tested, so keep the conflict open.
+- Not run (2): FR-CHK-23 and FR-CAT-42. Both needed cart or checkout actions, so keep their tags.
+
+Possible defects to log (not SRS changes)
+
+- FR-CHK-23: the checkout page logged `TypeError: Cannot read properties of null (reading 'cart_items')`. Log it in `docs/12-defect-summary.md` as a candidate, with the screenshot and console text.
+- FR-ACC-15: `GET /users/refresh` returned `500` on the redirect path. Record it as an observation or candidate defect.
+
+Fix before committing
+
+- The "Match or difference" column for FR-AUTH-28 says "Partial observation", which isn't one of the two allowed values. Change it to "Difference: visible minimum is 8; submission not tested".
+
+Not enough yet
+The brief requires at least 10 [verify] items checked. You have 5 rows and 2 confirmed matches. Add at least 5 more read-only checks (for example FR-CAT-13/14 from the price-slider boundary, FR-CAT-09 CO₂ sort if the setting is visible, FR-CON-08 logged-out contact submission, the date-format message in FR-AUTH-16 on the register form without submitting, and FR-CHK-16 postcode lookup by entering a country and postcode without submitting).
+```
+
+### A7 — Additional read-only checks
+
+```
+Using browser automation, perform only the read-only checks listed below on https://practicesoftwaretesting.com and its API at https://api.practicesoftwaretesting.com.
+
+Hard limits:
+- Do not click Add to cart, Add to favourites, Compare, Login, Register, Send, Submit, Save, Place order, Update Profile, Change Password, Clear storage, or any button that writes data.
+- Do not enter real or test credentials. Do not type into any form field except the price slider and the catalog search box.
+- Do not go past the checkout stepper.
+- Do not edit docs/01-srs.md.
+
+Checks to run, each with a screenshot saved as docs/evidence/a7-<ID>.png:
+1. FR-CAT-29: open the product page for Long Nose Pliers (or any product showing Out of stock). Record whether the Out of stock label is shown and whether Add to cart is disabled.
+2. FR-CAT-33: open any in-stock product detail page. Record the quantity input value on load. Do not change it.
+3. FR-CAT-26: on the home catalog, select Page-2. Record the visible page indicator and the product list. Record the GET request to api.practicesoftwaretesting.com and its status.
+4. FR-CAT-03 and FR-CAT-04: open the Special Tools category page (/category/special-tools) and the Rentals page (/rentals). Record the heading and whether products or rental items are listed.
+5. FR-CAT-12: on the catalog price slider, observe the endpoints (0 and 200). Do not drag or change values; record the visible labels only.
+6. FR-CON-01: open /contact. Record the visible control labels (First name, Last name, Email address, Subject, Message, Attachment, Send). Do not press Send.
+
+For each check, record: URL, exact visible text relevant to the row, any HTTP status seen in the network panel, and the screenshot file name.
+
+Then update docs/evidence/a7-results.md:
+- Append rows for these six checks in the same table format.
+- Change "Partial observation", "Not conclusive" or any other free-text result to one of exactly: Match, Difference, Inconclusive, or Not run. Put the detail in the Observed column.
+- Do not remove any existing row.
+
+Report a summary table of the six results with their allowed value, then stop and wait for my review before saving anything else.
+```
+
+### ADR 0001 — Test framework
+
+```
+Fill docs/05-adr/0001-framework.md. Do not edit any other file.
+
+Write an Architecture Decision Record with these sections:
+1. Title and status: "0001 Test framework", status "Accepted".
+2. Context: the project tests a web UI and a REST API of Toolshop; tests must run on Chromium, Firefox and WebKit; the brief requires Playwright with JavaScript or TypeScript; the team is one person using AI tools.
+3. Options considered (at least 3 with pros and cons each):
+   - Playwright Test (JavaScript)
+   - Cypress
+   - Selenium with WebdriverIO
+4. Decision: Playwright Test in JavaScript. Give the reasons: three required browser engines, built-in API request testing for the REST API, built-in trace and HTML reports for evidence, and the assignment's stated language requirement.
+5. Tooling within the decision:
+   - Playwright Test is the runner for playwright.config.js and tests/.
+   - Playwright CLI may be used to run and inspect tests; it does not change the decision.
+   - Planner, generator and healer AI agents are optional. If used, every generated or healed test must be reviewed by the author, must not weaken an assertion to make a test pass, and must be checked by a deliberate break that makes it fail.
+6. Consequences: test code lives in tests/ui and tests/api; the framework must be installed in B5; the three browsers must be installed by Playwright; AI-generated tests carry the review rule above.
+7. Links: reference SRS IDs in 01-srs.md that the framework supports (NFR-04, NFR-05, FR-AUTH-01 as an API example) and the architecture doc section 2.
+
+Rules:
+- Do not invent facts about Cypress or Selenium beyond general, well-known characteristics. Mark any uncertain claim [verify].
+- Do not claim any test has been written or run.
+- Keep the ADR under two pages.
+
+Report the word count and stop for my approval before saving.
+```
+
+### ADR 0002 — Test data and authentication
+
+```
+Fill docs/05-adr/0002-test-data-and-auth.md. Do not edit any other file.
+
+Write an Architecture Decision Record with these sections:
+1. Title and status: "0002 Test data and auth strategy", status "Accepted".
+2. Context: Toolshop has a shared public demo with shared data; the brief forbids changing or deleting other people's data; automation must use the team's own registered account; passwords must never be committed.
+3. Options considered (at least 3, with pros and cons):
+   - Shared demo accounts for all tests
+   - One registered test account created by the team, with setup and teardown through the API
+   - Creating a fresh registered user per test run through POST /users/register
+4. Decision: a registered test account for login and UI tests, read from .env (TEST_USER_EMAIL, TEST_USER_PASSWORD) and loaded once through an auth setup step; test data created through the API where the spec documents an endpoint, and removed afterwards where the spec allows; no writes to the shared demo accounts; order submission (FR-CHK-28 to FR-CHK-30) only after instructor approval.
+5. Secrets: .env is never committed; .env.example lists variable names only; CI reads credentials from GitHub Secrets.
+6. Consequences: data-isolation test is required; cleanup is limited to what the spec's DELETE endpoints document (favorites, cart product); any data that cannot be removed is recorded as a known leftover.
+7. Links: FR-ACC-03, FR-ACC-04, FR-ACC-06, FR-ACC-09, FR-CHK-28 to FR-CHK-30, and architecture section 4 (test seams).
+
+Rules:
+- Do not claim any credential, account or data state exists beyond what the team creates.
+- Do not invent endpoints; cite only those in openapi.json.
+- Mark any unconfirmed cleanup or deletion behaviour [verify].
+- Keep under two pages.
+
+Report the word count and stop for my approval before saving.
+```
+
+### P1 compliance review — docs/06-compliance-review.md
+
+```
+Fill docs/06-compliance-review.md. Do not edit any other file.
+
+Purpose: check every P1 requirement in docs/01-srs.md against the design documents (docs/02-architecture.md, docs/04-interfaces.md, docs/05-adr/0001-framework.md, docs/05-adr/0002-test-data-and-auth.md).
+
+Section 1: a table with columns | SRS ID | Requirement summary | Design reference | Status | Action |
+- Include every P1 requirement in docs/01-srs.md, in SRS ID order. Do not skip any; count them and report the total.
+- Status is exactly one of: Compliant, Partial, Missing, Conflict.
+  - Compliant: a design element (interface, endpoint, test seam or ADR decision) covers the requirement.
+  - Partial: covered only in part, or covered only by an interface that has no test layer assigned.
+  - Missing: no design element covers it.
+  - Conflict: a design element contradicts the requirement.
+- Design reference cites the interface ID (IF-xx), architecture section, or ADR. Do not invent IDs.
+- Action is one concrete next step (for example "assign to B6 API test", "add interface", "mark [verify] in SRS"). Do not state an action as already done.
+
+Section 2: a bulleted list of design elements that no P1 requirement asks for (for example reserved interfaces, the admin-only endpoints, or the postcode driver configuration).
+
+Section 3: a short count summary: totals per status.
+
+Rules:
+- Do not change any requirement or design document.
+- Do not claim a test has been written or run.
+- Mark any uncertain status [verify].
+
+Report the counts, then stop and wait for my approval before saving.
+```
+
+### QA strategy — docs/07-qa-strategy.md
+
+```
+Fill docs/07-qa-strategy.md. Do not edit any other file.
+
+1. Risk table: at least 8 risks specific to Toolshop, each with ID, description, impact (H/M/L), likelihood (H/M/L), priority (P1/P2/P3) and SRS IDs. Include these, taken from the SRS and our review logs:
+   - shared demo data being changed by tests
+   - the welcome02 password reset (FR-AUTH-12)
+   - unresolved UI/API password minimum (FR-AUTH-28)
+   - undocumented rejection status on POST /messages (FR-CON-10, FR-CON-11, FR-CON-13)
+   - payment and order submission not yet run (FR-CHK-28 to FR-CHK-30)
+   - the checkout TypeError candidate (FR-CHK-23)
+   - the admin CO2 setting scope conflict (FR-CAT-25)
+   - flaky tests from timing and the external postcode lookup dependency (FR-CHK-12)
+2. Test mix: the share of effort across UI, API and accessibility, and the planned split of P1, P2 and P3 tests. Give target percentages and justify each from the risks. Do not state counts of tests as already written.
+3. Entry and exit criteria: measurable, using the NFR thresholds in 01-srs.md section 5 marked as proposed. Examples: all P1 SRS rows traced to a test case; zero open P1 defects; pass rate on three consecutive runs. Use only numbers you can state a unit for.
+4. Review findings: list at least 8 findings from reviewing this strategy, each with Finding, Severity, and a Decision of Accepted, Changed or Rejected, with a reason. Leave the decision column as "[your decision]" for the user to fill in.
+
+Rules:
+- Do not claim any test has been written or run.
+- Mark any unconfirmed risk or threshold [verify].
+- Do not invent SRS IDs.
+
+Report the risk count and finding count, then stop for my approval before saving.
+```
+
+### QA strategy decision follow-up
+
+```
+don't leave anything upto me
+```
+
+### Prompt archive update
+
+```
+update the prompts file since the last recorded prompt
+```
