@@ -1,0 +1,4 @@
+| Task | Tool and model | Prompt file | What the AI produced | What you changed | Time saved (your estimate) |
+|------|----------------|-------------|----------------------|------------------|----------------------------|
+| A1 | GitHub Copilot Chat (VS Code), model: [your model] | docs/prompts/01-prompts.md (A1 prompt not retained) | Rules file (`.github/copilot-instructions.md`) and reviewer file (`.github/agents/reviewer.md`). | Edited wording and checked it against the brief. | [your estimate] |
+| A2 | GitHub Copilot Chat (VS Code), model: [your model] | docs/prompts/01-prompts.md (sections 3.1, 3.2, 3.4, 3.5, 3.6 area prompts) | SRS sections 3.1 to 3.6 functional tables, and draft sections 4 and 5. | Checked each row against `feature-inventory.md` and `openapi.json`, corrected Source values, removed status codes the spec does not document, moved defects out of the SRS, and marked unconfirmed rows `[verify]`. | [your estimate] |
