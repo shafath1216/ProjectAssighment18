@@ -179,7 +179,7 @@ Out of scope: admin panel.
 | FR-ACC-12 | Invoice details provide the Download PDF action. | P2 | Given invoice details are open, When `Download PDF` is selected, Then the application uses `GET /invoices/{invoice_number}/download-pdf-status` and `GET /invoices/{invoice_number}/download-pdf`. | API `GET /invoices/{invoice_number}/download-pdf-status`, `GET /invoices/{invoice_number}/download-pdf`; Screen |
 | FR-ACC-13 | The customer Messages page displays its observed empty state. | P2 | Given `GET /messages` returns no customer messages, When `/account/messages` loads, Then it displays `There are no messages yet. Navigate to the contact form and fill out the form.` | API `GET /messages`; Screen |
 | FR-ACC-14 | Selecting a customer message displays its subject, message text, and status. | P2 | Given the registered test customer has a message, When the customer selects it, Then the message detail displays its `subject`, `message`, and `status`. | API `GET /messages/{messageId}`; Screen [verify: UI message-detail behavior not tested] |
-| FR-ACC-15 | My Account routes require a signed-in customer. | P1 | Given a guest requests `/account`, `/account/favorites`, `/account/profile`, `/account/invoices`, or `/account/messages`, Then the browser is redirected to `/auth/login`. | Screen [verify] |
+| FR-ACC-15 | My Account routes require a signed-in customer. | P1 | Given a guest requests `/account`, `/account/favorites`, `/account/profile`, `/account/invoices`, or `/account/messages`, Then the browser is redirected to `/auth/login`. | Screen |
 
 ### 3.6 Contact form
 | ID | Requirement | Priority | Acceptance criteria | Source |
@@ -240,7 +240,6 @@ Status: All measures below are proposed targets pending instructor approval; non
 | NFR-12 | Transport security | Application and API traffic negotiates the proposed TLS version. | Use `curl -v --tlsv1.2 --tls-max 1.2` against both origins to confirm TLS 1.2; try `--tlsv1.1 --tls-max 1.1` to check TLS 1.1 rejection if the client supports that version. This checks origins, not every route. Target: TLS 1.2 or higher. | Assumption; not in `feature-inventory.md` |
 
 ## 6. Open questions
-- Are the observed empty-search messages in FR-CAT-17 the expected behavior when the catalog returns no products?
 - Do selected category and brand filters combine with AND or OR logic? (FR-CAT-21)
 - Is the documented password recovery behavior that sets the password to `welcome02` the intended customer-facing policy? (FR-AUTH-12)
 - Which minimum password length is authoritative: the UI's 6-character rule or the API's 8-character rule? (FR-AUTH-26, FR-AUTH-28)
@@ -252,7 +251,7 @@ Status: All measures below are proposed targets pending instructor approval; non
 - How are the separate UI `First name` and `Last name` values mapped to the API's single `ContactRequest.name` field?
 - What response status and body does `POST /messages` return when a `ContactRequest` field exceeds its documented maximum length? (FR-CON-10, FR-CON-11, FR-CON-13, API-16)
 - The account write paths (favorite add/remove, profile update, and password change) have not been run on a registered test customer. When can they be verified? (FR-ACC-03, FR-ACC-04, FR-ACC-06, FR-ACC-09)
-- The account-route redirect, payment check, and guest invoice submission have not been verified. Can these be exercised with a registered test customer and dedicated test values after instructor approval? (FR-ACC-15, FR-CHK-28, FR-CHK-29, FR-CHK-30)
+- Can payment check and guest invoice submission be exercised with a registered test customer and dedicated test values after instructor approval? (FR-CHK-28, FR-CHK-29, FR-CHK-30)
 - Does the attachment endpoint enforce the UI's `.txt` and 0 KB rule? (FR-CON-14)
 - Which in-scope routes and main-content locators are included in NFR-01?
 - Which in-scope interactive controls make up the NFR-07 keyboard test inventory?
