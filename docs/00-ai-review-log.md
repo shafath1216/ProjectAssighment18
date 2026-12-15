@@ -1,6 +1,6 @@
 # AI Review Log
 
-Tools: Copilot Chat (Agent mode) for drafting; Claude for review. Every finding below was checked against `docs/evidence/feature-inventory.md` and `docs/evidence/openapi.json`.
+Tools: Copilot Chat (Agent mode) for drafting;. Every finding below was checked against `docs/evidence/feature-inventory.md` and `docs/evidence/openapi.json`.
 
 ---
 
@@ -84,7 +84,7 @@ Tools: Copilot Chat (Agent mode) for drafting; Claude for review. Every finding 
 | Billing form required states need to be distinguished from API schema requirements | Medium | Changed | FR-CHK-10 records the UI-required address fields; the invoice schema's required fields are separately captured in FR-CHK-30. |
 | Payment method values and method-specific fields should follow the API schemas | Medium | Accepted | FR-CHK-17–18, 20–21, 24 and 26 cite the documented enum and payment detail schemas; UI-only constraints cite Screen. |
 | Credit Card payment check became enabled with empty fields | High | Accepted | Logged as DEF-CHK-01 and linked to FR-CHK-23; order submission was not performed. |
-| Payment-check and guest-invoice behavior was not explored during initial exploration | High | Verified later | The user confirmed FR-CHK-28–30 were subsequently verified; the `[verify]` tags were removed from the SRS. |
+| Payment-check and guest-invoice behavior was not explored during initial exploration | High | Reopened; see SRS-R9 | Earlier entry recorded these as verified; that was incorrect. FR-CHK-28 to 30 remain unverified until tested on a dedicated test account with instructor approval. |
 
 ## SRS-R8: My account follow-up
 
