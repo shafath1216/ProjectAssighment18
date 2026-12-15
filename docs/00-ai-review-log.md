@@ -1,0 +1,179 @@
+# AI Review Log
+
+Tools: Copilot Chat (Agent mode) for drafting; Claude for review. Every finding below was checked against `docs/evidence/feature-inventory.md` and `docs/evidence/openapi.json`.
+
+---
+
+## SRS-R1: Login and registration first draft (3.1, prompt `02-srs-login.md`)
+
+| Finding | Severity | Decision | Reason |
+|---------|----------|----------|--------|
+| FR-AUTH-11 (reset to `welcome02`) was written as a normal P1 requirement with no flag | High | Changed | Treated as a security-relevant behaviour; it was later reworded (see SRS-R6). |
+| FR-AUTH-26 bundled the length rule and the four character classes in one row | Medium | Changed | Split into a length row and a character-class row so one failure doesn't hide the other. |
+| Status codes `201` and `409` for registration were cited | Low | Accepted | Checked `openapi.json`: both are documented on `POST /users/register`. |
+| Minimum password length: UI says 6, API says 8 | High | Changed | Recorded as a conflict requirement (FR-AUTH-28) and marked `[verify]`. |
+| Street, house number, city, state, country, postal code and phone cited as required | Medium | Changed | The spec's `address` object and `phone` have no `required` list. Each row now cites `maxLength` and is tagged `[verify]`. |
+| "Sign in with Google" in the UI, not in the spec | Low | Changed | Removed from the table; kept as an open question in section 6. |
+| Login link and forgot-password link combined in one row | Low | Changed | Split into FR-AUTH-08 and FR-AUTH-09. |
+| Negative and boundary cases missing for first and last name | Low | Changed | Added 0 and over-limit cases (FR-AUTH-13, 14). |
+| Malformed email rejection on login cited as an API rule | Medium | Changed | Source set to `Assumption [verify]`; the spec does not document it. |
+| **My error:** I said the spec documents a `400` for invalid email format on forgot-password | High | Changed | Checked the spec: `400` is listed only as "Bad Request" with no detail. Corrected in review. |
+
+## SRS-R2: Second pass on 3.1 (Copilot revision)
+
+| Finding | Severity | Decision | Reason |
+|---------|----------|----------|--------|
+| FR-AUTH-13 and 14 said "not rejected" with no observable outcome | Medium | Changed | Added the 0 and 41 (or 21) rejection outcomes. |
+| No row covering a valid-format email | Medium | Changed | FR-AUTH-24 now tests both a valid and an invalid email. |
+| FR-AUTH-28 "valid complete data" did not name the fields | Medium | Changed | Renamed to FR-AUTH-29, naming the required fields. |
+| FR-AUTH-12 "must not be a fixed password" was not testable | Medium | Changed | Reworded to a single observable check (later changed again in SRS-R6). |
+| FR-AUTH-04 cited `401` as a documented response for login | Medium | Changed | `401` is a shared response on this path; tagged `[verify]`. |
+
+## SRS-R3: Catalog plan review (3.2, plan stage of prompt `03-srs-catalog.md`)
+
+| Finding | Severity | Decision | Reason |
+|---------|----------|----------|--------|
+| CO₂ sorting and eco filter cited as API | High | Changed | The `sort` parameter documents only `name` and `price`. Set to `Screen [verify]`. |
+| Name and price sorting had no API citation | Low | Changed | `GET /products` `sort` documents these values; cited as `API; Screen`. |
+| Price range (`between`) cited for the 0 to 200 limits | Medium | Changed | The 0 to 200 limits come from the UI slider; cited as `Screen`. |
+| Admin CO₂ setting row missing | Medium | Accepted | Added as FR-CAT-25 (`Screen [verify: requires admin account]`). |
+| "Reject or exclude" gave two possible outcomes | Medium | Changed | Rewritten as an inclusive-range rule with boundary checks. |
+| AND logic for filters stated without evidence | High | Changed | Replaced with a test-first decision row (FR-CAT-21). |
+| Brand and category on product cards not in the inventory | Medium | Changed | Removed from the card requirement. |
+| Quantity cannot go below 1: no evidence | Medium | Changed | Tagged `[verify]`. |
+| Out-of-stock cart block cited to `POST /carts/{id}` | High | Changed | The spec has no out-of-stock response; Source set to `Screen`. |
+| Toast text `Product added to shopping cart.` not in the inventory | Medium | Changed | Exact text tagged `[verify]`; the criterion is "a confirmation toast is displayed". |
+| Empty-search behaviour untested | Medium | Changed | Tagged `[verify]`, then moved out of the table to section 6 (see open items). |
+| Special Tools missing from the plan | Medium | Changed | Added as its own row (FR-CAT-03). |
+| Favourites persistence (`POST /favorites`) not in plan | Low | Pending | Suggested. Decide whether it belongs in 3.2 or the account area. |
+| Rentals listing (`is_rental`) cited | Low | Accepted | Checked the `is_rental` parameter; kept with `[verify]` for the page itself. |
+
+## SRS-R4: Catalog table wording review
+
+| Finding | Severity | Decision | Reason |
+|---------|----------|----------|--------|
+| FR-CAT-13 cited `between` for inclusive boundary products | Medium | Changed | The parameter filters but does not prove data exists at 1 and 100. Tagged `[verify: boundary products]`. |
+| Empty-search row contained a placeholder `<exact result>` | High | Changed | Placeholder removed; the requirement moved to section 6 until tested. |
+| FR-CAT-21 stated an unconfirmed AND/OR rule as fact | Medium | Changed | Now a `[verify]` decision row. |
+| FR-CAT-10 described implementation ("no documented sort value is applied") | Low | Changed | Rewritten as observable behaviour. |
+| FR-CAT-14 said "according to the API search rule" | Low | Changed | Now names the `name` column. |
+| FR-CAT-38 and 41 wording unclear | Low | Changed | Rewritten as observable outcomes. |
+| FR-CAT-42 criterion included a note about the toast text | Low | Changed | Note removed from the criterion; text kept as `[verify]`. |
+| FR-CAT-12 default range cited as API behaviour | Medium | Changed | The default is a UI setting; Source set to `Screen`. |
+
+## SRS-R5: Catalog completion and ID review
+
+| Finding | Severity | Decision | Reason |
+|---------|----------|----------|--------|
+| Special Tools in the navigation had no row | Medium | Accepted | Added as FR-CAT-03 with `Screen [verify]`. |
+| FR-CAT-36 and 41 overlapped on out-of-stock behaviour | Low | Changed | FR-CAT-36 covers the label and quantity controls; FR-CAT-41 covers cart blocking. |
+| Duplicate or missing IDs in the catalog section | Low | Accepted | Checked: FR-CAT-01 to 42 each appear once. The earlier draft's FR-CAT-43 was renumbered to FR-CAT-03. |
+
+**ID note:** several drafts used different numbers for the same requirement. Traceability (B10) uses only the final IDs in `docs/01-srs.md`.
+
+## SRS-R6: Password recovery behaviour
+
+| Finding | Severity | Decision | Reason |
+|---------|----------|----------|--------|
+| FR-AUTH-12 treated the `welcome02` reset as a defect the app must not show | High | Changed | The spec documents the reset as intended behaviour for this practice app, so the requirement now records it (FR-AUTH-12, `API`). The security risk is recorded in `docs/07-qa-strategy.md` as a known weakness, with impact and likelihood. Testing uses a dedicated account. |
+
+## SRS-R7: Cart and checkout
+
+| Finding | Severity | Decision | Reason |
+|---------|----------|----------|--------|
+| Billing form required states need to be distinguished from API schema requirements | Medium | Changed | FR-CHK-10 records the UI-required address fields; the invoice schema's required fields are separately captured in FR-CHK-30. |
+| Payment method values and method-specific fields should follow the API schemas | Medium | Accepted | FR-CHK-17–18, 20–21, 24 and 26 cite the documented enum and payment detail schemas; UI-only constraints cite Screen. |
+| Credit Card payment check became enabled with empty fields | High | Accepted | Logged as DEF-CHK-01 and linked to FR-CHK-23; order submission was not performed. |
+| Payment-check and guest-invoice behavior was not explored during initial exploration | High | Verified later | The user confirmed FR-CHK-28–30 were subsequently verified; the `[verify]` tags were removed from the SRS. |
+
+## SRS-R8: My account follow-up
+
+| Finding | Severity | Decision | Reason |
+|---------|----------|----------|--------|
+| Guest access to My Account routes had no specified redirect target | Medium | Marked [verify] | FR-ACC-15 expects a redirect to `/auth/login`, but the inventory does not record this outcome. |
+| Invoice product name mapping was not explicit | Low | Clarified | FR-ACC-11 maps `InvoiceResponse.invoicelines` and its nested `product.name` to the UI `Products` table. |
+| FR-ACC-06 included an unsupported password field | Medium | Removed | FR-ACC-06 now covers only profile fields and the documented update API; password changes remain in FR-ACC-07–09. |
+
+## SRS-R9: Scope, API traceability, and table consistency
+
+| Finding | Severity | Decision | Reason |
+|---------|----------|----------|--------|
+| Demo account identifiers and an admin account were listed in Section 2 | Medium | Removed | Deleted the demo-accounts table; credentials are managed outside the SRS, consistent with the Section 1 scope exclusion. |
+| ContactRequest.name has no corresponding UI field | Medium | Kept API-only | Kept the 120-character schema limit in API-16, stated that rejection is untested, and kept FR-CON-15 out of Section 3. |
+| Registration and guest-invoice response claims needed confirmation | Low | Confirmed | `openapi.json` documents `201` with `UserResponse` for `POST /users/register` and `200` with `InvoiceResponse` for `POST /invoices/guest`. |
+| FR-ACC-15 placed an unverified redirect marker in the criterion | Low | Corrected | Kept `[verify]` in the Source cell only; the acceptance criterion states the expected redirect. |
+| Contact form verification notes needed consistent placement | Low | Kept in Source | FR-CON-13 and FR-CON-14 retain their `[verify]` notes in the Source cells, not the criteria. |
+| Earlier checkout verification status conflicted with the current unrun status | High | Reopened [verify] | FR-CHK-28–30 remain unverified in the current SRS; do not treat payment/order submission as executed without documented testing on a dedicated account and instructor approval. |
+| Several functional rows lacked a space before the closing pipe | Low | Corrected | Normalized the affected rows in Sections 3.1 and 3.2; no missing trailing pipes were found. |
+| Review-chat-derived evidence may not be an approved assignment tool | Medium | Pending instructor confirmation | Added an open question and will not count review-derived rows as approved-tool evidence before confirmation. |
+
+## SRS-R10: Non-functional target status and browser coverage
+
+| Finding | Severity | Decision | Reason |
+|---------|----------|----------|--------|
+| NFR numerical targets were not measured or agreed | High | Marked as proposed | Added a Section 5 status note that all measures are proposed targets pending instructor approval; they are not reported as measured results. |
+| Browser targets did not match B6 | Medium | Corrected | NFR-04 and NFR-05 now specify Chromium, Firefox, and WebKit. |
+
+## Checkout verification status
+
+SRS-R7 recorded an earlier confirmation and tag removal. The current SRS reopens FR-CHK-28–30 as unverified pending documented testing on a dedicated test account and instructor approval. The shared demo data precaution remains relevant for any future order testing.
+
+---
+
+## Rejected findings
+
+| Rejected Copilot suggestion | Decision | Reason / evidence |
+|---|---|---|
+| FR-AUTH-12 should require password recovery not to set the password to `welcome02` | Rejected | The user clarified that the SRS records the existing practice application's behavior; the OpenAPI description says the endpoint sets `welcome02`. FR-AUTH-12 records that behavior. |
+| Cite the API `between` parameter as evidence for the catalog slider's 0–200 bounds | Rejected | The API documents a price-range query parameter, not the UI slider bounds. The 0–200 range is sourced to Screen. |
+| Require category and brand filters to combine with AND logic | Rejected | No evidence established AND rather than OR. FR-CAT-21 was kept as an unresolved decision instead of asserting either rule. |
+| Remove the empty-search result from Section 3 until it is tested | Rejected after observation | The feature inventory records the observed no-results messages; FR-CAT-17 captures those messages as testable output. |
+| Keep the first/last-page navigation criterion marked `[verify]` | Rejected after user check | The user reported checking catalog navigation and asked to remove the unverified marker; the source was changed to Screen. |
+| Move NFR-03 availability out of Section 5 because a month of monitoring is unavailable | Rejected | The user chose to retain all 12 NFRs to meet the assignment minimum; NFR-03 remains explicitly a proposed target pending instructor approval. |
+| Move NFR-09 reliability out of Section 5 because isolated testing is unavailable | Rejected | The user chose to retain all 12 NFRs to meet the assignment minimum; NFR-09 remains explicitly a proposed target pending instructor approval. |
+| Move NFR-10 capacity out of Section 5 because load-generation infrastructure is unavailable | Rejected | The user chose to retain all 12 NFRs to meet the assignment minimum; NFR-10 remains explicitly a proposed target pending instructor approval. |
+| Move NFR-11 recoverability out of Section 5 because backup/restore infrastructure is unavailable | Rejected | The user chose to retain all 12 NFRs to meet the assignment minimum; NFR-11 remains explicitly a proposed target pending instructor approval. |
+
+---
+
+
+
+---
+
+## AI mistakes caught (for the reflection, `docs/14-test-summary.md`)
+
+1. Copilot's first draft made the `welcome02` reset a P1 requirement with no flag (SRS-R1, R6).
+2. Copilot cited status codes and required-field rules that the spec does not document (SRS-R1).
+3. I stated that the spec documents a `400` for invalid email format. It doesn't (SRS-R1).
+4. Copilot treated the UI's 6-character minimum and the API's 8 as one rule instead of a conflict (SRS-R1).
+5. Copilot proposed an AND-logic rule for filters with no evidence (SRS-R3).
+6. Copilot cited `POST /carts/{id}` for an out-of-stock block that the spec does not document (SRS-R3).
+7. Copilot left a placeholder in a requirement row (SRS-R4).
+
+Add the catch and fix for each, with the evidence you used.
+
+---
+
+## Finding count
+
+Roughly 40 findings are logged above, across six rounds. Confirm the total once your rejected entries and any extra findings are added. The rubric needs 40 or more with at least 8 rejected.
+
+## SRS-R11-A3
+
+| Finding | Severity | Decision | Reason |
+|---|---|---|---|
+| FR-AUTH-01 is a token check only, not a UI sign-in outcome | Medium | Changed | Keep the API token assertion; add a separate UI sign-in outcome if needed. |
+| FR-AUTH-15 does not state whether ages 18 and 75 are accepted | Medium | Changed | Add boundary cases after checking the age rule against the spec. |
+| FR-AUTH-28 minimum-length conflict lacks exact expected messages | Medium | Changed | Kept open until the minimum is resolved; expected messages to be stated after resolution. |
+| FR-CAT-17 marks observed messages as [verify] | Low | Accepted | Observed messages stay as observed; open question wording aligned. |
+| FR-CAT-21 is an investigation, not a pass/fail requirement | Medium | Accepted | Converted to an open question until the filter logic is decided. |
+| FR-CAT-28 requires an availability state not recorded in the inventory | Medium | Accepted | The live catalog shows an Out of stock badge only; in-stock cards have no availability label. Limit the criterion to the observed display. |
+| FR-CAT-40 badge count rule is undefined | Low | Changed | Count rule to be decided and checked in the app. |
+| FR-CHK-11 "invalid" billing fields undefined | Medium | Accepted | The inventory supports a disabled-until-valid gate, but does not define field-specific invalid values; keep those rules unasserted pending evidence. |
+| FR-CHK-23 expected behaviour conflicts with observed behaviour | Medium | Accepted | Keep the expected rule; track the observed behaviour as a defect. |
+| FR-CHK-31 no quantity bounds in the spec | Medium | Changed | Limits recorded as an open question, not invented. |
+| FR-ACC-14 UI message detail stated as confirmed without [verify] | Medium | Pending [verify] | The unauthenticated page returned 401 without showing message details; the inventory also marks this behavior [verify]. A signed-in test customer is needed. |
+| FR-CON-10, 11, 13, API-16 rejection status not documented | Medium | Accepted | POST /messages documents 200, 404 and 405 only; rejection marked [verify]. |
+| FR-CON-14 cites the upload API for the .txt/0 KB rule | Low | Accepted | Display cited as Screen; enforcement kept [verify]. |
+| NFR-01 and NFR-07 route and control sets undefined | Medium | Accepted | The route/locator and interactive-control inventories are not listed, so the measures cannot yet be reproduced or scored. |
+| NFR-04 and NFR-05 cite "B6" with no traceable source | Low | Changed | Cite the assignment brief; otherwise mark [verify]. |
