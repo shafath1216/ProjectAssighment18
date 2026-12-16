@@ -1,28 +1,30 @@
-## Scope (source: docs/01-srs.md sections 1 and 2)
+## Test plan overview
+
+### Scope (source: docs/01-srs.md sections 1 and 2)
 
 In scope are the six SRS areas: Login and registration, Product catalog, Product details, Cart and checkout, My account, and Contact Us. The admin panel is out of scope.
 
-## Approach (source: docs/07-qa-strategy.md section 2)
+### Approach (source: docs/07-qa-strategy.md section 2)
 
 Use Playwright Test in JavaScript for UI tests, test documented API endpoints, run one accessibility smoke test with axe, and isolate test data using the team's own account.
 
-## Test levels (source: docs/07-qa-strategy.md section 2)
+### Test levels (source: docs/07-qa-strategy.md section 2)
 
 UI, API, and accessibility.
 
-## Environments (source: docs/01-srs.md section 2)
+### Environments (source: docs/01-srs.md section 2)
 
 Test the public Toolshop site and API in Chromium, Firefox, and WebKit. Do not write shared demo data.
 
-## Schedule
+### Schedule
 
 Complete phases in order: B2 acceptance scenarios, B3 test cases, B4 review, B5 setup, B6 automation, B7 CI, B8 three runs, B9 defects, B10 traceability, and B11 summary. No calendar dates.
 
-## Roles
+### Roles
 
 One student is the author. AI tools are drafting aids. The instructor is the approver for scope and payment/order submission.
 
-## Risks and mitigations (source: docs/07-qa-strategy.md section 1)
+### Risks and mitigations (source: docs/07-qa-strategy.md section 1)
 
 - R-01: Use only a team-created account and owned test data; avoid shared demo accounts; clean up only through documented operations.
 - R-02: Restrict recovery checks to the team's dedicated account and confirm the test setup before executing them.
@@ -33,17 +35,17 @@ One student is the author. AI tools are drafting aids. The instructor is the app
 - R-07: Resolve scope with the instructor before designing an admin-dependent test or reporting the requirement as covered [verify].
 - R-08: Keep lookup assertions focused on documented query fields; confirm the provider and use an approved deterministic test setup if available [verify].
 
-## Entry, exit and suspension criteria (source: docs/07-qa-strategy.md section 3)
+### Entry, exit and suspension criteria (source: docs/07-qa-strategy.md section 3)
 
-### Entry criteria
+#### Entry criteria
 
-- All **83 of 83 P1 SRS requirements** have a planned test-case reference, expected result, and traceable SRS ID before execution begins.
+- All **83 of 83 P1 SRS requirements** [verify] have a planned test-case reference, expected result, and traceable SRS ID before execution begins.
 - The test plan identifies the owner and cleanup method for every state-changing case; **0** cases may write to shared demo accounts. Use only a team-created account and test data.
 - The three required browser engines—Chromium, Firefox, and WebKit—are available for the NFR-04 compatibility run.
 - Payment checking and order submission remain blocked until instructor approval (FR-CHK-28–FR-CHK-30).
 - The unresolved password minimum, contact rejection behavior, admin CO2 scope, and checkout candidate have a recorded disposition or remain explicitly marked [verify].
 
-### Exit criteria
+#### Exit criteria
 
 - **100%** of planned P1 cases pass in **3 consecutive complete runs** in Chromium, Firefox, and WebKit, with **0** open P1 defects. This is a proposed release gate beyond the SRS NFR thresholds [verify].
 - NFR-01: main-content navigation P95 is at most **3 seconds** over **30 runs per route**.
@@ -56,7 +58,7 @@ One student is the author. AI tools are drafting aids. The instructor is the app
 - NFR-12: both web and API origins negotiate TLS **1.2 or higher**.
 - NFR-03, NFR-09, NFR-10, and NFR-11 remain deferred from the exit decision unless the instructor approves and the required monitoring or isolated infrastructure is available [verify].
 
-### Suspension criteria
+#### Suspension criteria
 
 - Suspend shared-data or account-state work for R-01 until team-owned data and a confirmed cleanup method are available [verify].
 - Suspend password-recovery execution for R-02 until it is restricted to the team's dedicated account [verify].
@@ -67,7 +69,7 @@ One student is the author. AI tools are drafting aids. The instructor is the app
 - Suspend admin-dependent CO2 scope testing for R-07 until the instructor resolves scope [verify].
 - Suspend postcode-lookup assertions for R-08 until the provider and approved deterministic test setup are confirmed [verify].
 
-## Deliverables
+### Deliverables
 
 Repository files for B1 to B11 as named in the brief: `docs/01-srs.md`, `docs/09-acceptance/`, `docs/10-test-cases.csv`, `docs/06-compliance-review.md`, `docs/05-adr/`, `tests/ui/`, `tests/api/`, `.github/workflows/`, `docs/12-defect-summary.md`, `docs/08-test-plan.md`, and `docs/11-summary.md`.
 
