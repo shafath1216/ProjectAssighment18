@@ -1,0 +1,37 @@
+{
+  "productListQueries": {
+    "tc098": "",
+    "tc099": "?by_brand=1",
+    "tc100": "?by_category=1",
+    "tc101": "?is_rental=true",
+    "tc102": "?is_rental=false",
+    "tc103": "?between=price,10,30",
+    "tc104": "?between=price,1,100",
+    "tc105": "?between=price,0,200",
+    "tc106": "?sort=name,asc",
+    "tc107": "?sort=name,desc",
+    "tc108": "?sort=price,desc",
+    "tc109": "?sort=price,asc",
+    "tc110": "?page=1",
+    "tc111": "?page=2",
+    "tc112": "?by_brand=1&sort=name,asc",
+    "tc113": "?by_category=1&sort=price,desc",
+    "tc114": "?is_rental=true&page=1",
+    "tc115": "?between=price,10,30&page=2",
+    "tc116": "?by_brand=1&by_category=1",
+    "tc117": "?is_rental=false&sort=price,asc&page=1"
+  },
+  "search": {
+    "exact": "?q=Combination%20Pliers",
+    "partial": "?q=Pliers",
+    "noMatch": "?q=nonexistentxyz999",
+    "secondPage": "?q=Pliers&page=2"
+  },
+  "searchNames": {
+    "exact": "Combination Pliers",
+    "partial": "Pliers"
+  },
+  "categoryNames": ["Hand Tools", "Power Tools", "Other"],
+  "brandNames": ["ForgeFlex Tools", "MightyCraft Hardware"],
+  "existingProductId": "01M9Z8586Y13KZNNCY1T9CBBGP"
+}
