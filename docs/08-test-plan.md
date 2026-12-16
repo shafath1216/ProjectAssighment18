@@ -308,6 +308,39 @@ Repository files for B1 to B11 as named in the brief: `docs/01-srs.md`, `docs/09
 - **Automation:** @manual
 - **Manual reason:** Successful registration creates an account.
 
+### Scenario login-registration.14: Invalid credentials preserve guest state
+- **SRS IDs:** FR-AUTH-04
+- **Priority:** P1
+- **Tags:** @critical | @regression
+- **Risk:** none
+- **Type:** UI
+- **Technique:** state transition
+- **Test data:** invalid@example.invalid and invalid-non-personal-value; one invalid attempt only
+- **Preconditions:** Guest on `/auth/login`
+- **Steps:**
+  1. Submit the obviously invalid, non-personal credentials → expected: the form shows `Invalid email or password` and the user remains a guest with no token issued.
+- **Assertions:** The exact invalid-credentials message is visible; the user remains a guest and no token is issued.
+- **Edge cases:** One invalid attempt; do not trigger account-lock behavior.
+- **Status:** planned
+- **Automation:** @automated
+
+### Scenario login-registration.15: Valid login transition from guest state
+- **SRS IDs:** FR-AUTH-01
+- **Priority:** P1
+- **Tags:** @smoke | @critical
+- **Risk:** R-01
+- **Type:** UI
+- **Technique:** state transition
+- **Test data:** TEST_USER_EMAIL and TEST_USER_PASSWORD variable names only
+- **Preconditions:** Guest state; the team's test account is available through the approved variables
+- **Steps:**
+  1. Open `/auth/login` and enter TEST_USER_EMAIL and TEST_USER_PASSWORD → the form accepts the credentials.
+  2. Select `Login` → expected: `Sign in` is replaced by the authenticated user dropdown and `POST /users/login` returns `200` with `access_token`, `token_type` = `Bearer` and `expires_in`.
+- **Assertions:** Authentication succeeds and no success UI or API behavior is altered.
+- **Edge cases:** Valid registered-customer credentials from the guest state.
+- **Status:** planned
+- **Automation:** @automated
+
 **Not covered (and why):**
 - Login success, invalid credential API outcomes, disabled/locked accounts, and successful registration API writes require valid or stateful test setup and are not executed.
 - Password-recovery API success/reset behavior is state-changing and restricted to the team's dedicated account, so it is planned but not executed.
