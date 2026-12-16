@@ -492,3 +492,20 @@ Edit only docs/10-test-cases.csv and docs/08-test-plan.md. Do not edit any other
 
 Report TC-127's final SRS_ID and verify status, new row IDs and SRS IDs, total rows, state-transition count, Type counts, Automation counts, and show the changed rows. Do not commit.
 ```
+
+### TC-R1 test-case review dispositions
+
+```
+Edit only docs/00-ai-review-log.md, docs/10-test-cases.csv, docs/09-acceptance/login.feature, and docs/08-test-plan.md.
+
+Apply all TC-R1 reviewer decisions:
+- Keep duplicate login and invalid-login rows with explicit cross-references.
+- Mark TC-015 [verify], reject TC-093 and TC-062 without their requested row changes, and add manual no-submission Gift Card and blocked payment/order rows.
+- Accept evidence-based corrections for TC-089 and TC-001/TC-129.
+- Preserve the FR-CAT-25 admin out-of-scope rejection and FR-CHK-28 to FR-CHK-30 blocking.
+- Normalize composite Types and Technique casing.
+- Add matching login state-transition acceptance scenarios.
+- Update TC-R1 decisions and the final Accepted/Changed/Rejected/Pending count line.
+
+Show the log section, changed rows, and new scenarios. Do not commit.
+```
