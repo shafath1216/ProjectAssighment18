@@ -1542,3 +1542,453 @@ Repository files for B1 to B11 as named in the brief: `docs/01-srs.md`, `docs/09
 | `GET /products/{productId}/related` | FR-CAT-38 | `docs/evidence/openapi.json#/paths/~1products~1{productId}~1related/get` |
 
 FR-CAT-16 is not mapped to an API case because clearing the search field is a UI-state action, not behavior of `GET /products/search`.
+
+### Scenario api.01: Product list default response
+- **SRS IDs:** API-04, FR-CAT-01
+- **Priority:** P1
+- **Tags:** @critical | @regression
+- **Risk:** none
+- **Type:** API
+- **Technique:** equivalence partitioning
+- **Test data:** No query parameters.
+- **Preconditions:** The public API is available; requests are read-only and use no authentication.
+- **Steps:** Send GET /products with no query parameters → expected: HTTP 200; the body conforms to PaginatedProductResponse and returned product items conform to ProductResponse.
+- **Assertions:** HTTP 200; the body conforms to PaginatedProductResponse and returned product items conform to ProductResponse.
+- **Edge cases:** No additional boundary behavior is asserted.
+- **Status:** planned
+- **Automation:** @automated
+
+### Scenario api.02: Product list by brand identifier
+- **SRS IDs:** API-04, FR-CAT-22
+- **Priority:** P2
+- **Tags:** @regression
+- **Risk:** none
+- **Type:** API
+- **Technique:** equivalence partitioning
+- **Test data:** by_brand=1 (string identifier; matching brand is not asserted).
+- **Preconditions:** The public API is available; requests are read-only and use no authentication.
+- **Steps:** Send GET /products?by_brand=1 → expected: HTTP 200; the body conforms to PaginatedProductResponse; no brand-membership result is asserted.
+- **Assertions:** HTTP 200; the body conforms to PaginatedProductResponse; no brand-membership result is asserted.
+- **Edge cases:** A string brand ID is supplied; confirm a known brand ID before asserting filtered membership.
+- **Status:** planned
+- **Automation:** @automated
+
+### Scenario api.03: Product list by category identifier
+- **SRS IDs:** API-04, FR-CAT-18
+- **Priority:** P2
+- **Tags:** @regression
+- **Risk:** none
+- **Type:** API
+- **Technique:** equivalence partitioning
+- **Test data:** by_category=1 (string identifier; matching category is not asserted).
+- **Preconditions:** The public API is available; requests are read-only and use no authentication.
+- **Steps:** Send GET /products?by_category=1 → expected: HTTP 200; the body conforms to PaginatedProductResponse; no category-membership result is asserted.
+- **Assertions:** HTTP 200; the body conforms to PaginatedProductResponse; no category-membership result is asserted.
+- **Edge cases:** A string category ID is supplied; confirm a known category ID before asserting filtered membership.
+- **Status:** planned
+- **Automation:** @automated
+
+### Scenario api.04: Product list rental flag true
+- **SRS IDs:** API-04, FR-CAT-04
+- **Priority:** P2
+- **Tags:** @regression
+- **Risk:** none
+- **Type:** API
+- **Technique:** equivalence partitioning
+- **Test data:** is_rental=true.
+- **Preconditions:** The public API is available; requests are read-only and use no authentication.
+- **Steps:** Send GET /products?is_rental=true → expected: HTTP 200; the body conforms to PaginatedProductResponse and returned product items conform to ProductResponse.
+- **Assertions:** HTTP 200; the body conforms to PaginatedProductResponse and returned product items conform to ProductResponse.
+- **Edge cases:** No additional boundary behavior is asserted.
+- **Status:** planned
+- **Automation:** @automated
+
+### Scenario api.05: Product list rental flag false
+- **SRS IDs:** API-04, FR-CAT-04
+- **Priority:** P2
+- **Tags:** @regression
+- **Risk:** none
+- **Type:** API
+- **Technique:** equivalence partitioning
+- **Test data:** is_rental=false.
+- **Preconditions:** The public API is available; requests are read-only and use no authentication.
+- **Steps:** Send GET /products?is_rental=false → expected: HTTP 200; the body conforms to PaginatedProductResponse and returned product items conform to ProductResponse.
+- **Assertions:** HTTP 200; the body conforms to PaginatedProductResponse and returned product items conform to ProductResponse.
+- **Edge cases:** No additional boundary behavior is asserted.
+- **Status:** planned
+- **Automation:** @automated
+
+### Scenario api.06: Product list documented price range
+- **SRS IDs:** API-04
+- **Priority:** P2
+- **Tags:** @regression
+- **Risk:** none
+- **Type:** API
+- **Technique:** equivalence partitioning
+- **Test data:** between=price,10,30 (OpenAPI example).
+- **Preconditions:** The public API is available; requests are read-only and use no authentication.
+- **Steps:** Send GET /products?between=price,10,30 → expected: HTTP 200; the body conforms to PaginatedProductResponse and returned product items conform to ProductResponse.
+- **Assertions:** HTTP 200; the body conforms to PaginatedProductResponse and returned product items conform to ProductResponse.
+- **Edge cases:** No additional boundary behavior is asserted.
+- **Status:** planned
+- **Automation:** @automated
+
+### Scenario api.07: Product list default price range
+- **SRS IDs:** API-04, FR-CAT-13, FR-CAT-14
+- **Priority:** P1
+- **Tags:** @critical | @regression
+- **Risk:** none
+- **Type:** API
+- **Technique:** boundary value
+- **Test data:** between=price,1,100.
+- **Preconditions:** The public API is available; requests are read-only and use no authentication.
+- **Steps:** Send GET /products?between=price,1,100 → expected: HTTP 200; the body conforms to PaginatedProductResponse and returned product items conform to ProductResponse.
+- **Assertions:** HTTP 200; the body conforms to PaginatedProductResponse and returned product items conform to ProductResponse.
+- **Edge cases:** Range endpoints 1 and 100.
+- **Status:** planned
+- **Automation:** @automated
+
+### Scenario api.08: Product list price-control bounds
+- **SRS IDs:** API-04, FR-CAT-12
+- **Priority:** P2
+- **Tags:** @regression
+- **Risk:** none
+- **Type:** API
+- **Technique:** boundary value
+- **Test data:** between=price,0,200.
+- **Preconditions:** The public API is available; requests are read-only and use no authentication.
+- **Steps:** Send GET /products?between=price,0,200 → expected: HTTP 200; the body conforms to PaginatedProductResponse and returned product items conform to ProductResponse.
+- **Assertions:** HTTP 200; the body conforms to PaginatedProductResponse and returned product items conform to ProductResponse.
+- **Edge cases:** Range endpoints 0 and 200.
+- **Status:** planned
+- **Automation:** @automated
+
+### Scenario api.09: Product list sort name asc
+- **SRS IDs:** API-04, FR-CAT-05
+- **Priority:** P2
+- **Tags:** @regression
+- **Risk:** none
+- **Type:** API
+- **Technique:** equivalence partitioning
+- **Test data:** sort=name,asc.
+- **Preconditions:** The public API is available; requests are read-only and use no authentication.
+- **Steps:** Send GET /products?sort=name,asc → expected: HTTP 200; the body conforms to PaginatedProductResponse and products are in ascending name order.
+- **Assertions:** HTTP 200; the body conforms to PaginatedProductResponse and products are in ascending name order.
+- **Edge cases:** Products with equal sort keys; their relative order is not asserted.
+- **Status:** planned
+- **Automation:** @automated
+
+### Scenario api.10: Product list sort name desc
+- **SRS IDs:** API-04, FR-CAT-06
+- **Priority:** P2
+- **Tags:** @regression
+- **Risk:** none
+- **Type:** API
+- **Technique:** equivalence partitioning
+- **Test data:** sort=name,desc.
+- **Preconditions:** The public API is available; requests are read-only and use no authentication.
+- **Steps:** Send GET /products?sort=name,desc → expected: HTTP 200; the body conforms to PaginatedProductResponse and products are in descending name order.
+- **Assertions:** HTTP 200; the body conforms to PaginatedProductResponse and products are in descending name order.
+- **Edge cases:** Products with equal sort keys; their relative order is not asserted.
+- **Status:** planned
+- **Automation:** @automated
+
+### Scenario api.11: Product list sort price desc
+- **SRS IDs:** API-04, FR-CAT-07
+- **Priority:** P2
+- **Tags:** @regression
+- **Risk:** none
+- **Type:** API
+- **Technique:** equivalence partitioning
+- **Test data:** sort=price,desc.
+- **Preconditions:** The public API is available; requests are read-only and use no authentication.
+- **Steps:** Send GET /products?sort=price,desc → expected: HTTP 200; the body conforms to PaginatedProductResponse and products are in descending price order.
+- **Assertions:** HTTP 200; the body conforms to PaginatedProductResponse and products are in descending price order.
+- **Edge cases:** Products with equal sort keys; their relative order is not asserted.
+- **Status:** planned
+- **Automation:** @automated
+
+### Scenario api.12: Product list sort price asc
+- **SRS IDs:** API-04, FR-CAT-08
+- **Priority:** P2
+- **Tags:** @regression
+- **Risk:** none
+- **Type:** API
+- **Technique:** equivalence partitioning
+- **Test data:** sort=price,asc.
+- **Preconditions:** The public API is available; requests are read-only and use no authentication.
+- **Steps:** Send GET /products?sort=price,asc → expected: HTTP 200; the body conforms to PaginatedProductResponse and products are in ascending price order.
+- **Assertions:** HTTP 200; the body conforms to PaginatedProductResponse and products are in ascending price order.
+- **Edge cases:** Products with equal sort keys; their relative order is not asserted.
+- **Status:** planned
+- **Automation:** @automated
+
+### Scenario api.13: Product list first page
+- **SRS IDs:** API-04, FR-CAT-26
+- **Priority:** P2
+- **Tags:** @regression
+- **Risk:** none
+- **Type:** API
+- **Technique:** equivalence partitioning
+- **Test data:** page=1.
+- **Preconditions:** The public API is available; requests are read-only and use no authentication.
+- **Steps:** Send GET /products?page=1 → expected: HTTP 200; the body conforms to PaginatedProductResponse and current_page equals 1.
+- **Assertions:** HTTP 200; the body conforms to PaginatedProductResponse and current_page equals 1.
+- **Edge cases:** First documented pagination page value.
+- **Status:** planned
+- **Automation:** @automated
+
+### Scenario api.14: Product list second page
+- **SRS IDs:** API-04, FR-CAT-26
+- **Priority:** P2
+- **Tags:** @regression
+- **Risk:** none
+- **Type:** API
+- **Technique:** equivalence partitioning
+- **Test data:** page=2.
+- **Preconditions:** The public API is available; requests are read-only and use no authentication.
+- **Steps:** Send GET /products?page=2 → expected: HTTP 200; the body conforms to PaginatedProductResponse and current_page equals 2.
+- **Assertions:** HTTP 200; the body conforms to PaginatedProductResponse and current_page equals 2.
+- **Edge cases:** Next page after page 1.
+- **Status:** planned
+- **Automation:** @automated
+
+### Scenario api.15: Product list brand plus name sort
+- **SRS IDs:** API-04, FR-CAT-22
+- **Priority:** P2
+- **Tags:** @regression
+- **Risk:** none
+- **Type:** API
+- **Technique:** decision table
+- **Test data:** by_brand=1&sort=name,asc
+- **Preconditions:** The public API is available; requests are read-only and use no authentication.
+- **Steps:** Send GET /products?by_brand=1&sort=name,asc → expected: HTTP 200; the body conforms to PaginatedProductResponse and returned product items conform to ProductResponse.
+- **Assertions:** HTTP 200; the body conforms to PaginatedProductResponse and returned product items conform to ProductResponse.
+- **Edge cases:** Optional query values are combined; no AND/OR or combined filtering result is asserted.
+- **Status:** planned
+- **Automation:** @automated
+
+### Scenario api.16: Product list category plus price sort
+- **SRS IDs:** API-04, FR-CAT-18
+- **Priority:** P2
+- **Tags:** @regression
+- **Risk:** none
+- **Type:** API
+- **Technique:** decision table
+- **Test data:** by_category=1&sort=price,desc
+- **Preconditions:** The public API is available; requests are read-only and use no authentication.
+- **Steps:** Send GET /products?by_category=1&sort=price,desc → expected: HTTP 200; the body conforms to PaginatedProductResponse and returned product items conform to ProductResponse.
+- **Assertions:** HTTP 200; the body conforms to PaginatedProductResponse and returned product items conform to ProductResponse.
+- **Edge cases:** Optional query values are combined; no AND/OR or combined filtering result is asserted.
+- **Status:** planned
+- **Automation:** @automated
+
+### Scenario api.17: Product list rental plus page
+- **SRS IDs:** API-04, FR-CAT-04, FR-CAT-26
+- **Priority:** P2
+- **Tags:** @regression
+- **Risk:** none
+- **Type:** API
+- **Technique:** decision table
+- **Test data:** is_rental=true&page=1
+- **Preconditions:** The public API is available; requests are read-only and use no authentication.
+- **Steps:** Send GET /products?is_rental=true&page=1 → expected: HTTP 200; the body conforms to PaginatedProductResponse and returned product items conform to ProductResponse.
+- **Assertions:** HTTP 200; the body conforms to PaginatedProductResponse and returned product items conform to ProductResponse.
+- **Edge cases:** Optional query values are combined; no AND/OR or combined filtering result is asserted.
+- **Status:** planned
+- **Automation:** @automated
+
+### Scenario api.18: Product list price range plus page
+- **SRS IDs:** API-04, FR-CAT-26
+- **Priority:** P2
+- **Tags:** @regression
+- **Risk:** none
+- **Type:** API
+- **Technique:** decision table
+- **Test data:** between=price,10,30&page=2
+- **Preconditions:** The public API is available; requests are read-only and use no authentication.
+- **Steps:** Send GET /products?between=price,10,30&page=2 → expected: HTTP 200; the body conforms to PaginatedProductResponse and returned product items conform to ProductResponse.
+- **Assertions:** HTTP 200; the body conforms to PaginatedProductResponse and returned product items conform to ProductResponse.
+- **Edge cases:** Optional query values are combined; no AND/OR or combined filtering result is asserted.
+- **Status:** planned
+- **Automation:** @automated
+
+### Scenario api.19: Product list brand and category IDs
+- **SRS IDs:** API-04, FR-CAT-18, FR-CAT-22
+- **Priority:** P2
+- **Tags:** @regression
+- **Risk:** none
+- **Type:** API
+- **Technique:** decision table
+- **Test data:** by_brand=1&by_category=1
+- **Preconditions:** The public API is available; requests are read-only and use no authentication.
+- **Steps:** Send GET /products?by_brand=1&by_category=1 → expected: HTTP 200; the body conforms to PaginatedProductResponse and returned product items conform to ProductResponse.
+- **Assertions:** HTTP 200; the body conforms to PaginatedProductResponse and returned product items conform to ProductResponse.
+- **Edge cases:** Optional query values are combined; no AND/OR or combined filtering result is asserted.
+- **Status:** planned
+- **Automation:** @automated
+
+### Scenario api.20: Product list rental, sort and page
+- **SRS IDs:** API-04, FR-CAT-04, FR-CAT-08, FR-CAT-26
+- **Priority:** P2
+- **Tags:** @regression
+- **Risk:** none
+- **Type:** API
+- **Technique:** decision table
+- **Test data:** is_rental=false&sort=price,asc&page=1
+- **Preconditions:** The public API is available; requests are read-only and use no authentication.
+- **Steps:** Send GET /products?is_rental=false&sort=price,asc&page=1 → expected: HTTP 200; the body conforms to PaginatedProductResponse and returned product items conform to ProductResponse.
+- **Assertions:** HTTP 200; the body conforms to PaginatedProductResponse and returned product items conform to ProductResponse.
+- **Edge cases:** Optional query values are combined; no AND/OR or combined filtering result is asserted.
+- **Status:** planned
+- **Automation:** @automated
+
+### Scenario api.21: Product detail existing ID
+- **SRS IDs:** API-05, FR-CAT-30
+- **Priority:** P1
+- **Tags:** @critical | @regression
+- **Risk:** none
+- **Type:** API
+- **Technique:** equivalence partitioning
+- **Test data:** productId=1 (OpenAPI path example).
+- **Preconditions:** The public API is available; productId 1 must identify an existing product. No authentication or data writes are used.
+- **Steps:** Send GET /products/1 → expected: HTTP 200; the body conforms to ProductResponse.
+- **Assertions:** HTTP 200; the body conforms to ProductResponse.
+- **Edge cases:** Existing product ID; confirm the example ID before execution.
+- **Status:** planned
+- **Automation:** @automated
+
+### Scenario api.22: Product detail unknown ID
+- **SRS IDs:** API-05
+- **Priority:** P1
+- **Tags:** @regression
+- **Risk:** none
+- **Type:** API
+- **Technique:** equivalence partitioning
+- **Test data:** productId=nonexistent-product-id.
+- **Preconditions:** The public API is available; requests are read-only and use no authentication.
+- **Steps:** Send GET /products/nonexistent-product-id → expected: HTTP 404; no response body is asserted.
+- **Assertions:** HTTP 404; no response body is asserted.
+- **Edge cases:** Unknown product ID.
+- **Status:** planned
+- **Automation:** @automated
+
+### Scenario api.23: Product search exact name
+- **SRS IDs:** FR-CAT-15
+- **Priority:** P1
+- **Tags:** @critical | @regression
+- **Risk:** none
+- **Type:** API
+- **Technique:** equivalence partitioning
+- **Test data:** q=Combination Pliers.
+- **Preconditions:** The public API is available; the read-only test catalog includes Combination Pliers. No authentication or data writes are used.
+- **Steps:** Send GET /products/search?q=Combination%20Pliers → expected: HTTP 200; the body conforms to PaginatedProductResponse and includes the matching product name.
+- **Assertions:** HTTP 200; the body conforms to PaginatedProductResponse and includes the matching product name.
+- **Edge cases:** Exact product-name query.
+- **Status:** planned
+- **Automation:** @automated
+
+### Scenario api.24: Product search partial name
+- **SRS IDs:** FR-CAT-15
+- **Priority:** P1
+- **Tags:** @critical | @regression
+- **Risk:** none
+- **Type:** API
+- **Technique:** equivalence partitioning
+- **Test data:** q=Pliers.
+- **Preconditions:** The public API is available; the read-only test catalog includes Combination Pliers. No authentication or data writes are used.
+- **Steps:** Send GET /products/search?q=Pliers → expected: HTTP 200; the body conforms to PaginatedProductResponse and returned matching product names contain Pliers.
+- **Assertions:** HTTP 200; the body conforms to PaginatedProductResponse and returned matching product names contain Pliers.
+- **Edge cases:** Partial product-name query.
+- **Status:** planned
+- **Automation:** @automated
+
+### Scenario api.25: Product search no-match query shape
+- **SRS IDs:** FR-CAT-15
+- **Priority:** P1
+- **Tags:** @regression
+- **Risk:** none
+- **Type:** API
+- **Technique:** equivalence partitioning
+- **Test data:** q=nonexistentxyz999.
+- **Preconditions:** The public API is available; requests are read-only and use no authentication.
+- **Steps:** Send GET /products/search?q=nonexistentxyz999 → expected: HTTP 200; the body conforms to PaginatedProductResponse. No exact no-match count or message is asserted.
+- **Assertions:** HTTP 200; the body conforms to PaginatedProductResponse. No exact no-match count or message is asserted.
+- **Edge cases:** SRS-defined no-match query; do not assert UI-only no-results text.
+- **Status:** planned
+- **Automation:** @automated
+
+### Scenario api.26: Product search second page
+- **SRS IDs:** FR-CAT-15
+- **Priority:** P1
+- **Tags:** @regression
+- **Risk:** none
+- **Type:** API
+- **Technique:** equivalence partitioning
+- **Test data:** q=Pliers&page=2.
+- **Preconditions:** The public API is available; the read-only test catalog includes Combination Pliers. No authentication or data writes are used.
+- **Steps:** Send GET /products/search?q=Pliers&page=2 → expected: HTTP 200; the body conforms to PaginatedProductResponse and current_page equals 2.
+- **Assertions:** HTTP 200; the body conforms to PaginatedProductResponse and current_page equals 2.
+- **Edge cases:** Search result pagination.
+- **Status:** planned
+- **Automation:** @automated
+
+### Scenario api.27: Category list for navigation and filters
+- **SRS IDs:** FR-CAT-02, FR-CAT-18, FR-CAT-19, FR-CAT-20
+- **Priority:** P1
+- **Tags:** @critical | @regression
+- **Risk:** none
+- **Type:** API
+- **Technique:** equivalence partitioning
+- **Test data:** No query parameters; expected names: Hand Tools, Power Tools, Other.
+- **Preconditions:** The public API is available; requests are read-only and use no authentication.
+- **Steps:** Send GET /categories with no query parameters → expected: HTTP 200; the body is an array of CategoryResponse objects and includes Hand Tools, Power Tools and Other.
+- **Assertions:** HTTP 200; the body is an array of CategoryResponse objects and includes Hand Tools, Power Tools and Other.
+- **Edge cases:** Verify the complete named category set stated in the requirements.
+- **Status:** planned
+- **Automation:** @automated
+
+### Scenario api.28: Brand list for catalog filters
+- **SRS IDs:** FR-CAT-22, FR-CAT-23
+- **Priority:** P2
+- **Tags:** @regression
+- **Risk:** none
+- **Type:** API
+- **Technique:** equivalence partitioning
+- **Test data:** No query parameters; expected names: ForgeFlex Tools, MightyCraft Hardware.
+- **Preconditions:** The public API is available; requests are read-only and use no authentication.
+- **Steps:** Send GET /brands with no query parameters → expected: HTTP 200; the body is an array of BrandResponse objects and includes ForgeFlex Tools and MightyCraft Hardware.
+- **Assertions:** HTTP 200; the body is an array of BrandResponse objects and includes ForgeFlex Tools and MightyCraft Hardware.
+- **Edge cases:** Verify both named brand filter values stated in the requirements.
+- **Status:** planned
+- **Automation:** @automated
+
+### Scenario api.29: Related products for an existing product
+- **SRS IDs:** FR-CAT-38
+- **Priority:** P2
+- **Tags:** @regression
+- **Risk:** none
+- **Type:** API
+- **Technique:** equivalence partitioning
+- **Test data:** productId=1 (OpenAPI path example; related-product fixture required).
+- **Preconditions:** The public API is available; productId 1 must identify a product with related products. No authentication or data writes are used.
+- **Steps:** Send GET /products/1/related → expected: HTTP 200; the body is an array of ProductResponse objects with at least one related product.
+- **Assertions:** HTTP 200; the body is an array of ProductResponse objects with at least one related product.
+- **Edge cases:** Use an existing product known to have related products.
+- **Status:** planned
+- **Automation:** @automated
+
+### Scenario api.30: Invalid login response
+- **SRS IDs:** API-01, FR-AUTH-04
+- **Priority:** P1
+- **Tags:** @critical | @regression
+- **Risk:** none
+- **Type:** API
+- **Technique:** equivalence partitioning
+- **Test data:** email=invalid@example.invalid; password=invalid-non-personal-value.
+- **Preconditions:** Use only the reserved invalid@example.invalid address and a fabricated invalid value; no real account or credentials are used.
+- **Steps:** Send POST /users/login once with obviously invalid, non-personal email and password values → expected: HTTP 401; no access_token is issued.
+- **Assertions:** HTTP 401; no access_token is issued.
+- **Edge cases:** One invalid attempt only; do not trigger account-lock behavior.
+- **Status:** planned
+- **Automation:** @automated
