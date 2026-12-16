@@ -656,3 +656,446 @@
 - Clicking Add to favourites or Compare in FR-CAT-37 is not covered because those controls may write or change state; only their availability was observed.
 - FR-CAT-40 remains [verify] because the unit-versus-line badge count rule was not confirmed.
 - Out-of-stock Add to cart behavior was observed as disabled; no cart write was attempted.
+
+## Cart and checkout
+
+### Scenario cart-checkout.1: Checkout stepper order
+- **SRS IDs:** FR-CHK-01
+- **Priority:** P1
+- **Tags:** @smoke | @critical
+- **Risk:** none
+- **Preconditions:** guest/fresh state
+- **Steps:**
+  1. Open `/checkout` → expected: the checkout stepper displays Cart, Sign in, Billing Address, and Payment in order
+- **Assertions:** The four step names appear in the documented order.
+- **Edge cases:** Direct navigation with no cart state is outside the stated acceptance criteria.
+- **Status:** planned
+- **Automation:** @automated
+
+### Scenario cart-checkout.2: Cart item table
+- **SRS IDs:** FR-CHK-02
+- **Priority:** P1
+- **Tags:** @smoke | @critical
+- **Risk:** R-01
+- **Preconditions:** guest/fresh state with an owned cart item
+- **Steps:**
+  1. Open `/checkout` with an owned cart item → expected: each row appears under Item, Quantity, Price, and Total
+- **Assertions:** Item name, quantity, price, and line total are visible for every row.
+- **Edge cases:** One item and multiple distinct items.
+- **Status:** planned
+- **Automation:** @manual
+- **Manual reason:** Requires cart items and owned cart state; cart writes were not performed.
+
+### Scenario cart-checkout.3: Cart overall total
+- **SRS IDs:** FR-CHK-03
+- **Priority:** P1
+- **Tags:** @smoke | @critical
+- **Risk:** R-01
+- **Preconditions:** guest/fresh state with an owned cart item
+- **Steps:**
+  1. Open the Cart step → expected: a Total row with the overall cart total is visible
+- **Assertions:** The displayed Total row contains the overall cart total.
+- **Edge cases:** Empty cart and recalculated totals are not used as successful cart setup.
+- **Status:** planned
+- **Automation:** @manual
+- **Manual reason:** A meaningful cart total requires an owned cart item.
+
+### Scenario cart-checkout.4: Remove cart item
+- **SRS IDs:** FR-CHK-04
+- **Priority:** P1
+- **Tags:** @critical | @regression
+- **Risk:** R-01
+- **Preconditions:** guest/fresh state with an owned cart item
+- **Steps:**
+  1. Select the remove control for an owned item → expected: the item is removed and the cart total is recalculated
+- **Assertions:** The row disappears and the total is recalculated.
+- **Edge cases:** Remove the only item and remove one of multiple items.
+- **Status:** planned
+- **Automation:** @manual
+- **Manual reason:** Removal is a prohibited cart write and requires owned state and the remove endpoint.
+
+### Scenario cart-checkout.5: Proceed to Sign in or Guest
+- **SRS IDs:** FR-CHK-05
+- **Priority:** P1
+- **Tags:** @smoke | @critical
+- **Risk:** R-01
+- **Preconditions:** Cart step with an owned cart item
+- **Steps:**
+  1. Select Proceed to checkout → expected: Sign in and Continue as Guest choices are displayed
+- **Assertions:** Both checkout choices are available after the Cart step.
+- **Edge cases:** No-item direct progression is outside successful cart setup.
+- **Status:** planned
+- **Automation:** @manual
+- **Manual reason:** Requires an existing owned cart item.
+
+### Scenario cart-checkout.6: Sign in option
+- **SRS IDs:** FR-CHK-06
+- **Priority:** P1
+- **Tags:** @smoke | @critical
+- **Risk:** none
+- **Preconditions:** checkout is on the Sign in step
+- **Steps:**
+  1. Select the Sign in tab → expected: email, password, and Login controls are displayed
+- **Assertions:** The three controls are visible.
+- **Edge cases:** Empty login fields are covered by FR-AUTH-01–07, not by a valid login submission.
+- **Status:** planned
+- **Automation:** @automated
+
+### Scenario cart-checkout.7: Guest required fields
+- **SRS IDs:** FR-CHK-07
+- **Priority:** P1
+- **Tags:** @smoke | @critical
+- **Risk:** none
+- **Preconditions:** checkout is on the Sign in step
+- **Steps:**
+  1. Select Continue as Guest → expected: email, first name, and last name fields are displayed as required
+- **Assertions:** All three fields are present and marked required.
+- **Edge cases:** Validation-only submission with empty fields; no valid guest identity.
+- **Status:** planned
+- **Automation:** @automated
+
+### Scenario cart-checkout.8: Guest identity confirmation
+- **SRS IDs:** FR-CHK-08
+- **Priority:** P1
+- **Tags:** @smoke | @critical
+- **Risk:** R-01
+- **Preconditions:** an approved dedicated guest test identity
+- **Steps:**
+  1. Submit the approved guest email, first name, and last name → expected: `Continuing as guest: <First> <Last> (<email>)` and Proceed to checkout are displayed
+- **Assertions:** The confirmation contains the entered first name, last name, and email.
+- **Edge cases:** Boundary values are not specified.
+- **Status:** planned
+- **Automation:** @manual
+- **Manual reason:** Requires a valid guest identity and a successful guest-continuation submission, neither of which was used.
+
+### Scenario cart-checkout.9: Guest proceeds to Billing Address
+- **SRS IDs:** FR-CHK-09
+- **Priority:** P1
+- **Tags:** @smoke | @critical
+- **Risk:** R-01
+- **Preconditions:** guest continuation succeeded with an approved dedicated identity
+- **Steps:**
+  1. Select Proceed to checkout after guest confirmation → expected: Billing Address is displayed
+- **Assertions:** Billing Address is the active checkout step.
+- **Edge cases:** Missing required fields are covered by FR-CHK-10 and FR-CHK-11.
+- **Status:** planned
+- **Automation:** @manual
+- **Manual reason:** Requires successful guest continuation and an owned checkout setup.
+
+### Scenario cart-checkout.10: Required billing address fields
+- **SRS IDs:** FR-CHK-10
+- **Priority:** P1
+- **Tags:** @smoke | @critical
+- **Risk:** R-05
+- **Preconditions:** Billing Address reached with an approved setup
+- **Steps:**
+  1. Submit with each of country, postal code, house number, street, city, or state empty → expected: the form does not proceed to Payment
+- **Assertions:** Each of the six fields independently prevents progression when empty.
+- **Edge cases:** Test each of the six fields empty separately.
+- **Status:** [verify: the SRS marks the API required-field list as not including all six]
+- **Automation:** @manual
+- **Manual reason:** Reaching Billing Address requires a valid guest or approved account setup.
+
+### Scenario cart-checkout.11: Billing progression disabled
+- **SRS IDs:** FR-CHK-11
+- **Priority:** P1
+- **Tags:** @smoke | @critical
+- **Risk:** R-05
+- **Preconditions:** Billing Address reached with an approved setup
+- **Steps:**
+  1. Leave one or more required address fields empty → expected: Proceed to checkout remains disabled
+- **Assertions:** Progression is disabled until required address fields are populated.
+- **Edge cases:** Empty each required field separately and all fields together.
+- **Status:** planned
+- **Automation:** @manual
+- **Manual reason:** Requires reaching Billing Address through approved checkout setup.
+
+### Scenario cart-checkout.12: Postcode lookup request fields
+- **SRS IDs:** FR-CHK-12
+- **Priority:** P2
+- **Tags:** @regression | @flaky-risk
+- **Risk:** R-08
+- **Preconditions:** approved isolated API test setup, once instructor approval is confirmed
+- **Steps:**
+  1. Call GET /postcode-lookup with country and postcode, optionally adding house_number → expected: country and postcode are sent and house_number may be included
+- **Assertions:** Query parameters match the supplied values.
+- **Edge cases:** Country at 40 characters, postcode at 10 characters, optional house number.
+- **Status:** planned
+- **Automation:** @manual
+- **Manual reason:** Requires an API response and deterministic lookup setup once instructor approval is confirmed.
+
+### Scenario cart-checkout.13: Country length boundary
+- **SRS IDs:** FR-CHK-13
+- **Priority:** P2
+- **Tags:** @regression | @flaky-risk
+- **Risk:** R-08
+- **Preconditions:** approved isolated API test setup, once instructor approval is confirmed
+- **Steps:**
+  1. Call GET /postcode-lookup with country longer than 40 characters → expected: 422
+- **Assertions:** The response status is 422.
+- **Edge cases:** 40 characters and 41 characters.
+- **Status:** planned
+- **Automation:** @manual
+- **Manual reason:** Requires an API request and deterministic lookup environment once instructor approval is confirmed.
+
+### Scenario cart-checkout.14: Postcode length boundary
+- **SRS IDs:** FR-CHK-14
+- **Priority:** P2
+- **Tags:** @regression | @flaky-risk
+- **Risk:** R-08
+- **Preconditions:** approved isolated API test setup, once instructor approval is confirmed
+- **Steps:**
+  1. Call GET /postcode-lookup with postcode longer than 10 characters → expected: 422
+- **Assertions:** The response status is 422.
+- **Edge cases:** 10 characters and 11 characters.
+- **Status:** planned
+- **Automation:** @manual
+- **Manual reason:** Requires an API request and deterministic lookup environment once instructor approval is confirmed.
+
+### Scenario cart-checkout.15: Optional house number boundary
+- **SRS IDs:** FR-CHK-15
+- **Priority:** P2
+- **Tags:** @regression | @flaky-risk
+- **Risk:** R-08
+- **Preconditions:** approved isolated API test setup, once instructor approval is confirmed
+- **Steps:**
+  1. Request postcode lookup with house_number omitted and with it at up to 10 characters → expected: both satisfy the documented contract
+- **Assertions:** House number omission is accepted and its maximum is 10 characters.
+- **Edge cases:** 10 characters and 11 characters.
+- **Status:** planned
+- **Automation:** @manual
+- **Manual reason:** Requires API responses and deterministic lookup setup once instructor approval is confirmed.
+
+### Scenario cart-checkout.16: Lookup population
+- **SRS IDs:** FR-CHK-16
+- **Priority:** P2
+- **Tags:** @regression | @flaky-risk
+- **Risk:** R-08
+- **Preconditions:** approved isolated API test setup, once instructor approval is confirmed
+- **Steps:**
+  1. Receive street, city, and state from postcode lookup → expected: the corresponding billing fields are populated
+- **Assertions:** Street, city, and state receive the returned values.
+- **Edge cases:** Missing or null lookup values are not specified.
+- **Status:** [verify: UI population not tested]
+- **Automation:** @manual
+- **Manual reason:** Requires an API response and observation of the Billing Address UI.
+
+### Scenario cart-checkout.17: Payment method allowlist
+- **SRS IDs:** FR-CHK-17
+- **Priority:** P1
+- **Tags:** @smoke | @critical
+- **Risk:** R-05
+- **Preconditions:** approved API test setup
+- **Steps:**
+  1. Inspect or submit payment requests → expected: payment_method is one of bank-transfer, cash-on-delivery, credit-card, buy-now-pay-later, or gift-card
+- **Assertions:** No payment request uses a value outside the allowlist.
+- **Edge cases:** Each of the five documented values.
+- **Status:** planned
+- **Automation:** @manual
+- **Manual reason:** Requires payment API coverage and instructor approval before payment activity.
+
+### Scenario cart-checkout.18: Bank Transfer fields
+- **SRS IDs:** FR-CHK-18
+- **Priority:** P2
+- **Tags:** @regression
+- **Risk:** R-05
+- **Preconditions:** Requires instructor approval; payment step is outside the permitted browser scope for this run.
+- **Steps:**
+  1. Select Bank Transfer → expected: Bank Name, Account Name, and Account Number fields are displayed
+- **Assertions:** The three fields and the no-spaces-or-hyphens account-number helper are visible.
+- **Edge cases:** No real account values are used.
+- **Status:** planned
+- **Automation:** @manual
+- **Manual reason:** Requires reaching Payment, which is beyond the permitted browser scope.
+
+### Scenario cart-checkout.19: Bank Transfer enablement
+- **SRS IDs:** FR-CHK-19
+- **Priority:** P2
+- **Tags:** @regression
+- **Risk:** R-05
+- **Preconditions:** Requires instructor approval; payment step is outside the permitted browser scope for this run.
+- **Steps:**
+  1. Leave any of its three fields empty → expected: Check payment is disabled
+  2. Fill all three fields with dedicated test values → expected: Check payment is enabled
+- **Assertions:** Enablement follows whether all three fields are filled.
+- **Edge cases:** One empty field and all fields filled.
+- **Status:** planned
+- **Automation:** @manual
+- **Manual reason:** Requires Payment and approved test payment details.
+
+### Scenario cart-checkout.20: Cash on Delivery
+- **SRS IDs:** FR-CHK-20
+- **Priority:** P2
+- **Tags:** @regression
+- **Risk:** R-05
+- **Preconditions:** Requires instructor approval; payment step is outside the permitted browser scope for this run.
+- **Steps:**
+  1. Select Cash on Delivery → expected: no additional fields are displayed and Check payment is enabled
+- **Assertions:** There are no additional fields and the checking control is enabled.
+- **Edge cases:** Switching away and back to the method.
+- **Status:** planned
+- **Automation:** @manual
+- **Manual reason:** Requires reaching Payment and approved test setup.
+
+### Scenario cart-checkout.21: Credit Card fields
+- **SRS IDs:** FR-CHK-21
+- **Priority:** P2
+- **Tags:** @regression
+- **Risk:** R-05
+- **Preconditions:** Requires instructor approval; payment step is outside the permitted browser scope for this run.
+- **Steps:**
+  1. Select Credit Card → expected: Credit Card Number, Expiration Date, CVV, and Card Holder Name are displayed
+- **Assertions:** All four documented fields are visible.
+- **Edge cases:** Empty and invalid field combinations.
+- **Status:** planned
+- **Automation:** @manual
+- **Manual reason:** Requires Payment and dedicated test payment details.
+
+### Scenario cart-checkout.22: Credit Card format helpers
+- **SRS IDs:** FR-CHK-22
+- **Priority:** P2
+- **Tags:** @regression
+- **Risk:** R-05
+- **Preconditions:** Credit Card selected with no card values entered
+- **Steps:**
+  1. Inspect the number and CVV helpers → expected: number specifies 16 digits grouped with hyphens and CVV specifies 3 or 4 digits
+- **Assertions:** Both format helpers match the SRS.
+- **Edge cases:** 16-digit grouping and 3-or-4-digit CVV.
+- **Status:** planned
+- **Automation:** @manual
+- **Manual reason:** Requires observing fields in the Payment step.
+
+### Scenario cart-checkout.23: Credit Card payment checking
+- **SRS IDs:** FR-CHK-23
+- **Priority:** P2
+- **Tags:** @regression | @flaky-risk
+- **Risk:** R-06
+- **Preconditions:** Credit Card selected with an approved test setup
+- **Steps:**
+  1. Leave any Credit Card field empty or invalid → expected: Check payment is disabled
+  2. Supply approved valid values for all four fields → expected: Check payment is enabled
+- **Assertions:** Enablement requires all four fields to be valid.
+- **Edge cases:** Empty, malformed number, malformed CVV, malformed expiration, and valid values.
+- **Status:** [verify: expected enablement behavior not verified]
+- **Automation:** @manual
+- **Manual reason:** Requires dedicated test payment details and the Payment step.
+
+### Scenario cart-checkout.24: Buy Now Pay Later choices
+- **SRS IDs:** FR-CHK-24
+- **Priority:** P2
+- **Tags:** @regression
+- **Risk:** R-05
+- **Preconditions:** Requires instructor approval; payment step is outside the permitted browser scope for this run.
+- **Steps:**
+  1. Select Buy Now Pay Later → expected: 3, 6, 9, and 12 Monthly Installments choices are offered
+- **Assertions:** All four documented choices are visible.
+- **Edge cases:** Select each choice in isolation.
+- **Status:** planned
+- **Automation:** @manual
+- **Manual reason:** Requires reaching Payment and approved test setup.
+
+### Scenario cart-checkout.25: Buy Now Pay Later enablement
+- **SRS IDs:** FR-CHK-25
+- **Priority:** P2
+- **Tags:** @regression
+- **Risk:** R-05
+- **Preconditions:** Buy Now Pay Later selected
+- **Steps:**
+  1. Leave no installment chosen → expected: Check payment is disabled
+  2. Select one offered choice → expected: Check payment is enabled
+- **Assertions:** Enablement depends on a chosen installment.
+- **Edge cases:** Each of the four choices.
+- **Status:** planned
+- **Automation:** @manual
+- **Manual reason:** Requires reaching Payment and selecting a test payment option.
+
+### Scenario cart-checkout.26: Gift Card fields and formats
+- **SRS IDs:** FR-CHK-26
+- **Priority:** P2
+- **Tags:** @regression
+- **Risk:** R-05
+- **Preconditions:** Requires instructor approval; payment step is outside the permitted browser scope for this run.
+- **Steps:**
+  1. Select Gift Card → expected: Gift Card Number and Validation Code fields are displayed
+- **Assertions:** The number format is 16 letters and/or digits and the code format is 4 characters.
+- **Edge cases:** 16-character number and 4-character code boundaries.
+- **Status:** planned
+- **Automation:** @manual
+- **Manual reason:** Requires reaching Payment and dedicated test values.
+
+### Scenario cart-checkout.27: Gift Card enablement
+- **SRS IDs:** FR-CHK-27
+- **Priority:** P2
+- **Tags:** @regression
+- **Risk:** R-05
+- **Preconditions:** Gift Card selected
+- **Steps:**
+  1. Leave either field empty → expected: Check payment is disabled
+  2. Fill both fields with dedicated test values → expected: Check payment is enabled
+- **Assertions:** Enablement requires both fields.
+- **Edge cases:** One empty field and both fields filled.
+- **Status:** planned
+- **Automation:** @manual
+- **Manual reason:** Requires reaching Payment and dedicated test values.
+
+### Scenario cart-checkout.28: Payment check response
+- **SRS IDs:** FR-CHK-28
+- **Priority:** P1
+- **Tags:** @smoke | @critical
+- **Risk:** R-05
+- **Preconditions:** instructor approval and a dedicated test account with approved test values
+- **Steps:**
+  1. Call POST /payment/check with a valid payment method and details → expected: 200 with a message field
+- **Assertions:** Status is 200 and the response contains message.
+- **Edge cases:** Each approved payment method may require dedicated details.
+- **Status:** planned
+- **Automation:** @manual
+- **Manual reason:** Instructor approval and a dedicated test account are required; payment checking was not submitted.
+
+### Scenario cart-checkout.29: Guest order submission
+- **SRS IDs:** FR-CHK-29
+- **Priority:** P1
+- **Tags:** @smoke | @critical
+- **Risk:** R-05
+- **Preconditions:** instructor approval, a dedicated test account, approved guest test values, and owned cart state
+- **Steps:**
+  1. Submit a complete guest order → expected: POST /invoices/guest returns 200 with an InvoiceResponse and displays checkout confirmation
+- **Assertions:** The invoice response and confirmation are observed.
+- **Edge cases:** Successful submission and documented invoice failure behavior.
+- **Status:** planned
+- **Automation:** @manual
+- **Manual reason:** Instructor approval and a dedicated test account are required; order submission is prohibited and was not run.
+
+### Scenario cart-checkout.30: Guest invoice request fields
+- **SRS IDs:** FR-CHK-30
+- **Priority:** P1
+- **Tags:** @critical | @regression
+- **Risk:** R-05
+- **Preconditions:** instructor approval and a dedicated test account
+- **Steps:**
+  1. Inspect or submit a guest invoice request → expected: it includes billing_street, billing_city, billing_state, billing_country, billing_postal_code, payment_method, payment_details, and cart_id
+- **Assertions:** All eight required fields are present.
+- **Edge cases:** Omission is not used as a successful request.
+- **Status:** planned
+- **Automation:** @manual
+- **Manual reason:** Instructor approval and a dedicated test account are required; request capture needs a guest invoice submission.
+
+### Scenario cart-checkout.31: Cart quantity endpoint
+- **SRS IDs:** FR-CHK-31
+- **Priority:** P1
+- **Tags:** @critical | @regression
+- **Risk:** R-01
+- **Preconditions:** owned cart and approved cart test setup
+- **Steps:**
+  1. Call PUT /carts/{cartId}/product/quantity with cart ID, product_id, and integer quantity → expected: 200 on success
+- **Assertions:** A successful integer-quantity request returns 200.
+- **Edge cases:** Quantity bounds are not specified.
+- **Status:** [verify: quantity bounds not specified]
+- **Automation:** @manual
+- **Manual reason:** Requires owned cart state and the quantity endpoint write, prohibited in this run.
+
+**Not covered (and why):**
+- Payment-step UI and payment submission beyond the permitted checkout scope.
+- Real guest identities, credentials, cart writes, removals, quantities, payment checks, and order submissions.
+- Invoice success behavior and request capture without instructor approval and dedicated test setup.
+- Deterministic postcode lookup provider behavior remains dependent on R-08.
