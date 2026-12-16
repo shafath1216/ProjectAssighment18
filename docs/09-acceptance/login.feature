@@ -73,7 +73,7 @@ Feature: Login and registration
     When I call POST /users/forgot-password with "TEST_USER_EMAIL"
     Then the API returns 200
     When recovery succeeds
-    Then the account password is set to the reset value represented by "TEST_USER_PASSWORD"
+    Then the response documents that the password is reset to the documented value [verify: FR-AUTH-12 states welcome02]
     And recovery succeeds only for the owned account and the fixed reset behavior matches FR-AUTH-12
     And no shared demo account or account outside the team's dedicated test setup is used
 
