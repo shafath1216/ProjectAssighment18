@@ -183,3 +183,10 @@ Total findings logged: 71 (SRS-R1 to R11). Rejected: 8.
 | FR-CON-14 cites the upload API for the .txt/0 KB rule | Low | Accepted | Display cited as Screen; enforcement kept [verify]. |
 | NFR-01 and NFR-07 route and control sets undefined | Medium | Accepted | The route/locator and interactive-control inventories are not listed, so the measures cannot yet be reproduced or scored. |
 | NFR-04 and NFR-05 cite "B6" with no traceable source | Low | Changed | Cite the assignment brief; otherwise mark [verify]. |
+
+## API-R2: Invalid-login mapping and UI state transitions
+
+| Finding | Severity | Decision | Reason |
+|---|---|---|---|
+| TC-127 cited API-01 for invalid credentials | Medium | Corrected | API-01 covers valid login and token issuance, not invalid-login behavior. FR-AUTH-04 is the matching requirement. OpenAPI lists `401` for `POST /users/login`, and FR-AUTH-04 cites API `401`, so TC-127 keeps its expected status without a `[verify]` marker and now cites only FR-AUTH-04. |
+| Login state transitions were not represented as automated UI cases | Low | Added | Added planned guest-to-guest invalid-login and guest-to-authenticated valid-login cases (TC-128 and TC-129) under the login section. The valid case uses variable names only and copies TC-001's Expected value. TC-127 also records the one-attempt, single-browser-project precaution for FR-AUTH-06 lockout risk. |

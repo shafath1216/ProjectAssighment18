@@ -480,3 +480,15 @@ Edit only the files in docs/09-acceptance/. Do not change docs/08-test-plan.md, 
 
 Report scenario totals per file, overall @automated and @manual counts, each change by file and scenario, and show changed lines. Do not commit.
 ```
+
+### Login API mapping and state-transition cases
+
+```
+Edit only docs/10-test-cases.csv and docs/08-test-plan.md. Do not edit any other file. Do not make any request or browser action that writes data.
+
+1. TC-127: change SRS_ID to FR-AUTH-04 only. Check the invalid-login status against OpenAPI and FR-AUTH-04; add [verify: invalid-login status code not confirmed] to Notes only if the status is undocumented. Keep the one-attempt note.
+2. Add two planned, automated UI state-transition rows: invalid credentials from guest state (FR-AUTH-04) and valid login from the same state (FR-AUTH-01). Use TEST_USER_EMAIL and TEST_USER_PASSWORD as variable names only; copy the valid-login expected result from TC-001.
+3. Add matching login scenarios to docs/08-test-plan.md.
+
+Report TC-127's final SRS_ID and verify status, new row IDs and SRS IDs, total rows, state-transition count, Type counts, Automation counts, and show the changed rows. Do not commit.
+```
