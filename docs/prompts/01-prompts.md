@@ -434,3 +434,35 @@ don't leave anything upto me
 ```
 update the prompts file since the last recorded prompt
 ```
+
+### Contact form test-plan planning
+
+```
+Use the playwright-test-planner agent in .github/agents/playwright-test-planner.agent.md. Explore https://practicesoftwaretesting.com using the validation-only rules in that file.
+
+Plan the Contact form area (SRS section 3.6, FR-CON-01 to FR-CON-14) and append it to docs/08-test-plan.md under a "Contact form" heading. Do not change any existing section or any other file.
+
+Validation-only: open /contact, observe the controls and the Subject options, and click Send with empty fields to observe the required-field messages. Never submit valid contact data or any value that could create a message. Do not attach files.
+FR-CON-08 through FR-CON-13 remain planned and @manual with a Manual reason when API rejection or file enforcement is unconfirmed.
+Mark observed only with exact text seen in this run; otherwise planned or [verify: reason].
+Every scenario must include SRS IDs, priority, tags, risk ID, preconditions, steps, assertions, edge cases, status, and an Automation tag.
+```
+
+### Contact form test-plan corrections
+
+```
+Edit only the "Contact form" section of docs/08-test-plan.md. Do not change any other section or file.
+
+Update scenario statuses against docs/evidence/a7-results.md, keep FR-CON-08 through FR-CON-13 appropriately manual, add exact validation-only preconditions, remove @manual from scenario Tags lines where only Automation should remain @manual, update the instructor-approval precondition for FR-CON-09, and verify the exact evidence-backed control labels and Attachment rule text.
+```
+
+### Test-plan overview additions
+
+```
+Edit only docs/08-test-plan.md. Add headings at the top before "## Login and registration":
+Scope, Approach, Test levels, Environments, Schedule, Roles, Risks and mitigations, Entry, exit and suspension criteria, and Deliverables.
+
+Use the source descriptions from docs/01-srs.md and docs/07-qa-strategy.md, copy R-01 to R-08 with their mitigations, keep numbers unchanged, mark unconfirmed criteria [verify], and do not change any scenario or SRS ID.
+
+Then add a "## Test plan overview" heading above the overview subsections, change those headings to "###", change Entry, Exit and Suspension subheadings to "####", add [verify] after "83 of 83 P1 SRS requirements", and preserve docs/11-summary.md in Deliverables.
+```
