@@ -237,3 +237,422 @@
 - Login success, invalid credential API outcomes, disabled/locked accounts, and successful registration API writes require valid or stateful test setup and are not executed.
 - Password-recovery API success/reset behavior is state-changing and restricted to the team's dedicated account, so it is planned but not executed.
 - Registration over-limit, duplicate-email, DOB-age, name, address, phone, and password API boundaries require isolated API submissions or account writes and are planned rather than executed.
+
+## Product catalog
+
+### Scenario product-catalog.1: Home catalog and card data
+- **SRS IDs:** FR-CAT-01, FR-CAT-28, FR-CAT-29
+- **Priority:** P1
+- **Tags:** @smoke | @critical
+- **Risk:** none
+- **Preconditions:** guest/fresh state
+- **Steps:**
+  1. Open `/` → expected: product cards are displayed.
+  2. Observe the catalog cards → expected: each card shows name, price and CO₂ rating.
+  3. Observe `Long Nose Pliers` → expected: `Out of stock` is displayed.
+- **Assertions:** The home page showed product cards, including name, price and CO₂ rating; `Long Nose Pliers` showed `Out of stock`.
+- **Edge cases:** In-stock and out-of-stock cards are both present.
+- **Status:** planned
+- **Automation:** @automated
+
+### Scenario product-catalog.2: Main category navigation
+- **SRS IDs:** FR-CAT-02
+- **Priority:** P1
+- **Tags:** @smoke | @regression
+- **Risk:** none
+- **Preconditions:** guest/fresh state
+- **Steps:**
+  1. Open Categories and select `Hand Tools` → expected: `/category/hand-tools` is displayed.
+  2. Open Categories and select `Power Tools` → expected: `/category/power-tools` is displayed.
+  3. Open Categories and select `Other` → expected: `/category/other` is displayed.
+- **Assertions:** Each selected category navigation opens its corresponding `/category/{slug}` page.
+- **Edge cases:** Hand Tools, Power Tools and Other slugs.
+- **Status:** [verify: Hand Tools was confirmed; Power Tools and Other navigation were not confirmed in this browser run]
+- **Automation:** @automated
+
+### Scenario product-catalog.3: Special Tools navigation
+- **SRS IDs:** FR-CAT-03
+- **Priority:** P2
+- **Tags:** @regression
+- **Risk:** none
+- **Preconditions:** guest/fresh state
+- **Steps:**
+  1. Open `/category/special-tools` from Categories → expected: the Special Tools catalog page is displayed.
+- **Assertions:** The observed heading was `Category: Special Tools` and the page showed `There are no products found.`
+- **Edge cases:** Empty Special Tools category result.
+- **Status:** observed (docs/evidence/a7-results.md: `Category: Special Tools`; `There are no products found.`)
+- **Automation:** @automated
+
+### Scenario product-catalog.4: Rentals listing
+- **SRS IDs:** FR-CAT-04
+- **Priority:** P2
+- **Tags:** @smoke | @regression
+- **Risk:** none
+- **Preconditions:** guest/fresh state
+- **Steps:**
+  1. Open `/rentals` → expected: the excavator, bulldozer and crane rental listing is displayed.
+- **Assertions:** The browser displayed headings for `Excavator`, `Bulldozer` and `Crane`.
+- **Edge cases:** All three rental products present.
+- **Status:** observed (docs/evidence/a7-results.md: `Rentals`; `Excavator`; `Bulldozer`; `Crane`)
+- **Automation:** @automated
+
+### Scenario product-catalog.5: Name sort orders
+- **SRS IDs:** FR-CAT-05, FR-CAT-06
+- **Priority:** P2
+- **Tags:** @regression
+- **Risk:** none
+- **Preconditions:** guest/fresh state
+- **Steps:**
+  1. Select `name,asc` or `Name (A - Z)` → expected: products are returned in ascending name order.
+  2. Select `name,desc` or `Name (Z - A)` → expected: products are returned in descending name order.
+- **Assertions:** The displayed order matches the selected ascending or descending name order.
+- **Edge cases:** Case and exact name ordering across page boundaries.
+- **Status:** [verify: name sort observations are not recorded in docs/evidence/a7-results.md]
+- **Automation:** @automated
+
+### Scenario product-catalog.6: Price sort orders
+- **SRS IDs:** FR-CAT-07, FR-CAT-08
+- **Priority:** P2
+- **Tags:** @regression
+- **Risk:** none
+- **Preconditions:** guest/fresh state
+- **Steps:**
+  1. Select `price,desc` or `Price (High - Low)` → expected: products are returned in descending price order.
+  2. Select `price,asc` or `Price (Low - High)` → expected: products are returned in ascending price order.
+- **Assertions:** Every displayed price is in non-increasing order for high-low and non-decreasing order for low-high.
+- **Edge cases:** Equal prices and pagination boundaries.
+- **Status:** planned
+- **Automation:** @automated
+
+### Scenario product-catalog.7: CO₂ sort orders
+- **SRS IDs:** FR-CAT-09, FR-CAT-10
+- **Priority:** P2
+- **Tags:** @regression | @flaky-risk
+- **Risk:** R-07
+- **Preconditions:** guest/fresh state
+- **Steps:**
+  1. If `CO₂ Rating (A - E)` is available, select it → expected: products are ordered from rating A through E.
+  2. If `CO₂ Rating (E - A)` is available, select it → expected: products are ordered from rating E through A.
+- **Assertions:** The browser offers the CO₂ sort options and the displayed order matches A-to-E or E-to-A.
+- **Edge cases:** Missing or multiple same-rating products.
+- **Status:** [verify: CO₂ sorting availability and behavior were not confirmed]
+- **Automation:** @automated
+
+### Scenario product-catalog.8: Default sort reset
+- **SRS IDs:** FR-CAT-11
+- **Priority:** P3
+- **Tags:** @regression
+- **Risk:** none
+- **Preconditions:** guest/fresh state
+- **Steps:**
+  1. Select a sort option, then select the blank sort option → expected: the catalog shows its default order.
+- **Assertions:** Selecting blank restores the catalog to the same default product order.
+- **Edge cases:** Reset after Name or Price sort.
+- **Status:** planned
+- **Automation:** @automated
+
+### Scenario product-catalog.9: Price range boundaries
+- **SRS IDs:** FR-CAT-12
+- **Priority:** P2
+- **Tags:** @regression
+- **Risk:** none
+- **Preconditions:** guest/fresh state
+- **Steps:**
+  1. Observe the price range control → expected: limits accept 0 and 200 inclusive.
+  2. Set a boundary-only limit to 0 or 200 through the control input or supported keyboard interaction, without dragging slider handles → expected: the boundary is accepted.
+- **Assertions:** The selected range accepts inclusive limits of 0 and 200.
+- **Edge cases:** Minimum 0 and maximum 200.
+- **Status:** planned
+- **Automation:** @automated
+
+### Scenario product-catalog.10: Default price range
+- **SRS IDs:** FR-CAT-13, FR-CAT-14
+- **Priority:** P1
+- **Tags:** @critical | @smoke
+- **Risk:** none
+- **Preconditions:** guest/fresh state
+- **Steps:**
+  1. Open `/` without changing the price range → expected: the selected range is 1 to 100.
+  2. Observe every displayed product price → expected: every price is from 1 through 100 inclusive.
+- **Assertions:** docs/evidence/a7-results.md records the visible selected range as `1 - 100`; only the visible page's prices were checked.
+- **Edge cases:** 1, 100 and data just outside 1 and 100.
+- **Status:** [verify: boundary-price data and full default-range filtering are not confirmed]
+- **Automation:** @automated
+
+### Scenario product-catalog.11: Search matching products
+- **SRS IDs:** FR-CAT-15
+- **Priority:** P1
+- **Tags:** @smoke | @critical
+- **Risk:** none
+- **Preconditions:** guest/fresh state
+- **Steps:**
+  1. Submit a product name containing the search term → expected: matching products are displayed.
+- **Assertions:** At least one returned product name contains the submitted search term.
+- **Edge cases:** Partial name match and exact name match.
+- **Status:** planned
+- **Automation:** @automated
+
+### Scenario product-catalog.12: Clear search
+- **SRS IDs:** FR-CAT-16
+- **Priority:** P2
+- **Tags:** @regression
+- **Risk:** none
+- **Preconditions:** guest/fresh state with search state for `nonexistentxyz999`
+- **Steps:**
+  1. Submit `nonexistentxyz999` → expected: the no-results state is displayed.
+  2. Select `X` → expected: the query is cleared and catalog search state is removed.
+- **Assertions:** The exact no-results state was visible, and `X` cleared it and restored the catalog.
+- **Edge cases:** Clearing after a no-results search.
+- **Status:** planned
+- **Automation:** @automated
+
+### Scenario product-catalog.13: No-results search state
+- **SRS IDs:** FR-CAT-17
+- **Priority:** P1
+- **Tags:** @smoke | @critical
+- **Risk:** none
+- **Preconditions:** guest/fresh state
+- **Steps:**
+  1. Submit `nonexistentxyz999` using Search → expected: `Searched for: nonexistentxyz999`, `0 products found for 'nonexistentxyz999'` and `There are no products found.` are displayed.
+- **Assertions:** All three exact no-results strings were visible.
+- **Edge cases:** One SRS-defined no-match term.
+- **Status:** observed (docs/evidence/a7-results.md: `Searched for: nonexistentxyz999`; `0 products found for 'nonexistentxyz999'`; `There are no products found.`)
+- **Automation:** @automated
+
+### Scenario product-catalog.14: Category checkbox filters
+- **SRS IDs:** FR-CAT-18, FR-CAT-19, FR-CAT-20
+- **Priority:** P2
+- **Tags:** @regression
+- **Risk:** none
+- **Preconditions:** guest/fresh state
+- **Steps:**
+  1. Select a listed Hand Tools category such as `Hammer` → expected: only Hand Tools category products are displayed.
+  2. Select a listed Power Tools category such as `Drill` → expected: only Power Tools category products are displayed.
+  3. Select a listed Other category such as `Tool Belts` → expected: only Other category products are displayed.
+- **Assertions:** Every displayed card belongs to the selected category filter.
+- **Edge cases:** Parent and child category selection; no-match filters.
+- **Status:** planned
+- **Automation:** @automated
+
+### Scenario product-catalog.15: Brand filters
+- **SRS IDs:** FR-CAT-22, FR-CAT-23
+- **Priority:** P2
+- **Tags:** @regression
+- **Risk:** none
+- **Preconditions:** guest/fresh state
+- **Steps:**
+  1. Select `ForgeFlex Tools` → expected: only ForgeFlex Tools products are displayed.
+  2. Clear it and select `MightyCraft Hardware` → expected: only MightyCraft Hardware products are displayed.
+- **Assertions:** Every visible card is associated with the selected brand.
+- **Edge cases:** Single-brand filter and clearing before selecting the next brand.
+- **Status:** planned
+- **Automation:** @automated
+
+### Scenario product-catalog.16: Eco-friendly filter
+- **SRS IDs:** FR-CAT-24
+- **Priority:** P2
+- **Tags:** @regression
+- **Risk:** R-07
+- **Preconditions:** guest/fresh state
+- **Steps:**
+  1. Select `Show only eco-friendly products` → expected: only eco-friendly products are displayed.
+- **Assertions:** Each visible card is eco-friendly.
+- **Edge cases:** Clearing the eco-friendly filter restores the catalog.
+- **Status:** [verify: eco-friendly filter behavior was not confirmed]
+- **Automation:** @automated
+
+### Scenario product-catalog.17: Numbered and next pagination
+- **SRS IDs:** FR-CAT-26
+- **Priority:** P2
+- **Tags:** @regression
+- **Risk:** none
+- **Preconditions:** guest/fresh state on a catalog with multiple pages
+- **Steps:**
+  1. Select `Page-1` through `Page-5` and `Next` → expected: each corresponding catalog page is displayed.
+- **Assertions:** The selected page number controls the displayed catalog content.
+- **Edge cases:** Pages 1 through 5 and Next at the first page.
+- **Status:** planned
+- **Automation:** @automated
+
+### Scenario product-catalog.18: Pagination boundaries
+- **SRS IDs:** FR-CAT-27
+- **Priority:** P2
+- **Tags:** @regression
+- **Risk:** none
+- **Preconditions:** guest/fresh state on a catalog with multiple pages
+- **Steps:**
+  1. From the first page, select `Previous` → expected: no previous page is displayed.
+  2. From the last page, select `Next` → expected: no next page is displayed.
+- **Assertions:** Previous and Next controls do not move beyond the available first and last pages.
+- **Edge cases:** First and last page boundaries.
+- **Status:** planned
+- **Automation:** @automated
+
+**Not covered (and why):**
+- FR-CAT-21 is an open question and was intentionally not planned as a scenario.
+- FR-CAT-09, FR-CAT-10, FR-CAT-24 and FR-CAT-25 remain [verify] and were not confirmed in the browser; the admin panel was not explored.
+- Admin CO₂ setting (FR-CAT-25): admin panel is out of scope (SRS section 1); not planned as a scenario.
+- FR-CAT-13 and FR-CAT-14 remain [verify] because boundary-price data was not confirmed.
+- Search was limited to the SRS-defined `nonexistentxyz999` term, so successful-name matching is planned rather than browser-confirmed.
+- Price slider handles were not dragged; boundary setup is planned only through supported non-drag control interaction.
+
+## Product details
+
+### Scenario product-details.1: Product card navigation
+- **SRS IDs:** FR-CAT-30
+- **Priority:** P1
+- **Tags:** @smoke | @critical
+- **Risk:** none
+- **Preconditions:** guest/fresh state
+- **Steps:**
+  1. Select `Combination Pliers` from the catalog → expected: `/product/{productId}` displays that product's details.
+- **Assertions:** The browser navigated to the Combination Pliers detail page (product ID to be confirmed in the browser) and showed `Combination Pliers`.
+- **Edge cases:** Catalog card links to the matching product ID.
+- **Status:** planned
+- **Automation:** @automated
+
+### Scenario product-details.2: Main product information
+- **SRS IDs:** FR-CAT-31
+- **Priority:** P1
+- **Tags:** @smoke | @critical
+- **Risk:** none
+- **Preconditions:** guest/fresh state
+- **Steps:**
+  1. Open a product detail page → expected: image, title, category pill, brand pill, price, CO₂ rating and description are displayed.
+- **Assertions:** Combination Pliers showed image, title, `Pliers`, `ForgeFlex Tools`, `$14.15`, CO₂ rating and full description.
+- **Edge cases:** One in-stock product with complete main information.
+- **Status:** planned
+- **Automation:** @automated
+
+### Scenario product-details.3: Specifications table
+- **SRS IDs:** FR-CAT-32
+- **Priority:** P2
+- **Tags:** @regression
+- **Risk:** none
+- **Preconditions:** guest/fresh state
+- **Steps:**
+  1. Open an in-stock product detail page with specifications → expected: the specification key/value table is displayed.
+- **Assertions:** The Combination Pliers page showed `Specifications` with key/value rows for Handle Material, Length, Material, Warranty and Weight.
+- **Edge cases:** Products with and without specifications.
+- **Status:** planned
+- **Automation:** @automated
+
+### Scenario product-details.4: Quantity initial and decrease boundary
+- **SRS IDs:** FR-CAT-33, FR-CAT-34
+- **Priority:** P1
+- **Tags:** @smoke | @critical
+- **Risk:** none
+- **Preconditions:** guest/fresh state on an in-stock product detail
+- **Steps:**
+  1. Open the detail page → expected: Quantity shows `1`.
+  2. Select Decrease quantity at quantity 1 → expected: quantity remains 1.
+- **Assertions:** The spinbutton value was exactly `1` before and after the decrease action.
+- **Edge cases:** Minimum quantity 1.
+- **Status:** planned
+- **Automation:** @automated
+
+### Scenario product-details.5: Quantity increase
+- **SRS IDs:** FR-CAT-35
+- **Priority:** P1
+- **Tags:** @smoke | @critical
+- **Risk:** none
+- **Preconditions:** guest/fresh state on an in-stock product detail
+- **Steps:**
+  1. With Quantity 1, select Increase quantity → expected: Quantity changes to 2.
+- **Assertions:** The spinbutton value changed from `1` to `2`.
+- **Edge cases:** One-step increase from the minimum.
+- **Status:** planned
+- **Automation:** @automated
+
+### Scenario product-details.6: Out-of-stock unavailable controls
+- **SRS IDs:** FR-CAT-36, FR-CAT-41
+- **Priority:** P1
+- **Tags:** @smoke | @critical
+- **Risk:** none
+- **Preconditions:** guest/fresh state on `Long Nose Pliers`
+- **Steps:**
+  1. Open `Long Nose Pliers` → expected: `Out of stock` is displayed.
+  2. Observe Decrease quantity, Quantity and Increase quantity → expected: all are disabled.
+  3. Observe Add to cart → expected: it is disabled.
+- **Assertions:** The browser showed `Out of stock`, three disabled quantity controls and a disabled Add to cart button.
+- **Edge cases:** All stock-dependent controls are unavailable together.
+- **Status:** planned
+- **Automation:** @automated
+
+### Scenario product-details.7: Out-of-stock social controls
+- **SRS IDs:** FR-CAT-37
+- **Priority:** P2
+- **Tags:** @regression
+- **Risk:** R-01
+- **Preconditions:** guest/fresh state on `Long Nose Pliers`
+- **Steps:**
+  1. Open `Long Nose Pliers` → expected: `Out of stock` is displayed.
+  2. Observe `Add to favourites` and `Compare` → expected: both remain available.
+- **Assertions:** Both controls are enabled despite quantity and cart controls being disabled.
+- **Edge cases:** Out-of-stock product with active non-cart controls.
+- **Status:** planned
+- **Automation:** @automated
+
+### Scenario product-details.8: Related products
+- **SRS IDs:** FR-CAT-38
+- **Priority:** P2
+- **Tags:** @regression
+- **Risk:** none
+- **Preconditions:** guest/fresh state on a product with related products
+- **Steps:**
+  1. Open a product detail page → expected: related products are displayed.
+  2. Observe each related product card → expected: each has a `More information` link.
+- **Assertions:** Combination Pliers displayed four related products, each with `More information`.
+- **Edge cases:** Four related products and no related-product state for a product without relations.
+- **Status:** planned
+- **Automation:** @automated
+
+### Scenario product-details.9: Selected quantity added to cart
+- **SRS IDs:** FR-CAT-39
+- **Priority:** P1
+- **Tags:** @critical | @smoke
+- **Risk:** R-01
+- **Preconditions:** the team's test account or owned cart setup
+- **Steps:**
+  1. Open an in-stock product detail and set quantity N → expected: quantity input contains N.
+  2. Select `Add to cart` → expected: `POST /carts/{id}` receives `product_id` and `quantity: N`.
+- **Assertions:** The cart API call uses the selected product ID and exact quantity N.
+- **Edge cases:** Quantity 1 and quantity 2 or another positive N.
+- **Status:** planned
+- **Automation:** @manual
+- **Manual reason:** Add to cart changes shared cart state and R-01 requires owned test data.
+
+### Scenario product-details.10: Cart item-count badge
+- **SRS IDs:** FR-CAT-40
+- **Priority:** P1
+- **Tags:** @critical | @smoke
+- **Risk:** R-01
+- **Preconditions:** an owned cart setup with N items
+- **Steps:**
+  1. Note the header cart badge count N.
+  2. Add quantity Q successfully from an in-stock product detail → expected: the header cart badge displays the updated item count.
+- **Assertions:** The badge update rule is confirmed by comparing the prior count N with the post-add count.
+- **Edge cases:** Total units versus distinct cart lines.
+- **Status:** [verify: badge count rule and whether it counts units or distinct lines are not confirmed]
+- **Automation:** @manual
+- **Manual reason:** Cart badge verification requires a successful state-changing Add to cart operation on owned cart state.
+
+### Scenario product-details.11: Cart addition confirmation toast
+- **SRS IDs:** FR-CAT-42
+- **Priority:** P1
+- **Tags:** @critical | @smoke
+- **Risk:** R-01
+- **Preconditions:** an owned cart setup on an in-stock product
+- **Steps:**
+  1. Select `Add to cart` with a valid positive quantity → expected: a visible confirmation toast is displayed after the cart update completes.
+- **Assertions:** The toast becomes visible after successful cart addition.
+- **Edge cases:** Quantity 1 and a larger positive quantity.
+- **Status:** planned
+- **Automation:** @manual
+- **Manual reason:** Toast verification requires a successful cart write and owned test state.
+
+**Not covered (and why):**
+- FR-CAT-39, FR-CAT-40 and FR-CAT-42 require successful cart writes and are planned as manual cases only.
+- Clicking Add to favourites or Compare in FR-CAT-37 is not covered because those controls may write or change state; only their availability was observed.
+- FR-CAT-40 remains [verify] because the unit-versus-line badge count rule was not confirmed.
+- Out-of-stock Add to cart behavior was observed as disabled; no cart write was attempted.
