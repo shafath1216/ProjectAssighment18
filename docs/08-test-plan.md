@@ -1099,3 +1099,227 @@
 - Real guest identities, credentials, cart writes, removals, quantities, payment checks, and order submissions.
 - Invoice success behavior and request capture without instructor approval and dedicated test setup.
 - Deterministic postcode lookup provider behavior remains dependent on R-08.
+
+## My account
+
+### Scenario my-account.1: Account overview navigation
+- **SRS IDs:** FR-ACC-01
+- **Priority:** P1
+- **Tags:** @smoke | @critical
+- **Risk:** R-01
+- **Preconditions:** the team's test account. Requires the team's dedicated test account, supplied outside this plan; the planner does not sign in.
+- **Steps:**
+  1. With the team's dedicated test account already signed in (outside this plan), open `/account` → expected: the page displays `My account` and `Here you can manage your profile, favorites and orders.`
+  2. Inspect account navigation → expected: links named `Favorites`, `Profile`, `Invoices`, and `Messages` are displayed
+- **Assertions:** The overview copy and all four account-area links are present.
+- **Edge cases:** Direct navigation to `/account` and navigation from a signed-in account session.
+- **Status:** planned
+- **Automation:** @manual
+- **Manual reason:** The account overview requires a signed-in customer; credentials were not used in this run.
+
+### Scenario my-account.2: Favorites list contents
+- **SRS IDs:** FR-ACC-02
+- **Priority:** P1
+- **Tags:** @regression | @critical
+- **Risk:** R-01
+- **Preconditions:** the team's test account has saved favorites. Requires the team's dedicated test account, supplied outside this plan; the planner does not sign in.
+- **Steps:**
+  1. Open `/account/favorites` with the team's test account → expected: each displayed favorite includes a product image, title, truncated description, and remove (`×`) control
+- **Assertions:** Every favorite entry exposes the image, title, truncated description, and remove control.
+- **Edge cases:** An account with no favorites and an account with at least one favorite.
+- **Status:** planned
+- **Automation:** @manual
+- **Manual reason:** Viewing account favorites requires a signed-in customer and account-specific state.
+
+### Scenario my-account.3: Add a favorite
+- **SRS IDs:** FR-ACC-03
+- **Priority:** P2
+- **Tags:** @regression
+- **Risk:** R-01
+- **Preconditions:** the team's test account
+- **Steps:**
+  1. Select `Add to favourites` for a product with the team's test account → expected: `POST /favorites` sends `product_id` and returns `200`
+- **Assertions:** The request body contains `product_id` and the response status is `200`.
+- **Edge cases:** One product is added once; duplicate-add behavior is not specified.
+- **Status:** planned
+- **Automation:** @manual
+- **Manual reason:** The write path needs the dedicated test account; add-to-favorites was not executed.
+
+### Scenario my-account.4: Remove a favorite
+- **SRS IDs:** FR-ACC-04
+- **Priority:** P1
+- **Tags:** @critical | @regression
+- **Risk:** R-01
+- **Preconditions:** the team's test account has a displayed favorite
+- **Steps:**
+  1. Select the remove (`×`) control for the favorite → expected: `DELETE /favorites/{favoriteId}` returns `204` and the product is absent from the Favorites list
+- **Assertions:** The delete response is `204` and the removed product no longer appears.
+- **Edge cases:** Removing the only favorite and removing one favorite from a list with multiple favorites.
+- **Status:** planned
+- **Automation:** @manual
+- **Manual reason:** The write path needs the dedicated test account; the remove control was not clicked.
+
+### Scenario my-account.5: Profile fields
+- **SRS IDs:** FR-ACC-05
+- **Priority:** P1
+- **Tags:** @smoke | @critical
+- **Risk:** R-01
+- **Preconditions:** the team's test account. Requires the team's dedicated test account, supplied outside this plan; the planner does not sign in.
+- **Steps:**
+  1. Open `/account/profile` with the team's test account → expected: the page displays `First name`, `Last name`, `Email address`, `Phone`, `Street`, `Postal code`, `City`, `State`, `Country`, and `Update Profile`
+- **Assertions:** All documented profile field labels and `Update Profile` are present.
+- **Edge cases:** Displayed field values are account-specific and must belong to the dedicated test account.
+- **Status:** planned
+- **Automation:** @manual
+- **Manual reason:** Profile values require a signed-in customer; credentials were not used.
+
+### Scenario my-account.6: Update profile
+- **SRS IDs:** FR-ACC-06
+- **Priority:** P1
+- **Tags:** @critical | @regression
+- **Risk:** R-01
+- **Preconditions:** the team's test account. Requires the team's dedicated test account, supplied outside this plan; the planner does not sign in.
+- **Steps:**
+  1. Change a displayed profile field and select `Update Profile` → expected: the fields are submitted to `PUT /users/{userId}` or `PATCH /users/{userId}` with `UserRequest` and the API returns `200`
+- **Assertions:** The update request contains the profile fields and returns `200`.
+- **Edge cases:** Updating each supported profile field and changing no field.
+- **Status:** planned
+- **Automation:** @manual
+- **Manual reason:** The write path needs the dedicated test account; `Update Profile` was not clicked.
+
+### Scenario my-account.7: Password form controls
+- **SRS IDs:** FR-ACC-07
+- **Priority:** P1
+- **Tags:** @smoke | @critical
+- **Risk:** R-01
+- **Preconditions:** the team's test account is signed in and `/account/profile` is open. Requires the team's dedicated test account, supplied outside this plan; the planner does not sign in.
+- **Steps:**
+  1. Inspect the password form → expected: `Current Password`, `New Password`, `Confirm New Password`, visibility toggles for the new and confirmation fields, and `Change Password` are displayed
+- **Assertions:** Both password visibility controls and the password action button are present.
+- **Edge cases:** Visibility toggles on both new-password fields and the unchanged disabled/enabled state as documented by the UI.
+- **Status:** planned
+- **Automation:** @manual
+- **Manual reason:** Password-form controls require a signed-in customer and were not inspected in a valid account session.
+
+### Scenario my-account.8: Password rules and strength states
+- **SRS IDs:** FR-ACC-08
+- **Priority:** P1
+- **Tags:** @critical | @regression
+- **Risk:** R-01
+- **Preconditions:** the team's test account is signed in and the password form is open. Requires the team's dedicated test account, supplied outside this plan; the planner does not sign in.
+- **Steps:**
+  1. Enter candidate values in `New Password` → expected: the checklist specifies at least 8 characters, an uppercase letter, a lowercase letter, a number, and a special symbol
+  2. Observe strength feedback across candidate values → expected: the indicator displays `Weak`, `Moderate`, `Strong`, `Very Strong`, or `Excellent`
+- **Assertions:** The documented rule checklist and one of the documented strength states are visible for each valid candidate level.
+- **Edge cases:** 7 versus 8 characters; missing uppercase, lowercase, number, or symbol.
+- **Status:** planned
+- **Automation:** @manual
+- **Manual reason:** The password UI requires a signed-in customer and an account-owned password-change setup.
+
+### Scenario my-account.9: Change password
+- **SRS IDs:** FR-ACC-09
+- **Priority:** P1
+- **Tags:** @critical | @regression
+- **Risk:** R-01
+- **Preconditions:** the team's test account. Requires the team's dedicated test account, supplied outside this plan; the planner does not sign in.
+- **Steps:**
+  1. Submit the password form with dedicated test values → expected: `POST /users/change-password` receives `current_password`, `new_password`, and `new_password_confirmation` and returns `200`
+- **Assertions:** The request body contains all three documented fields and the successful response is `200`.
+- **Edge cases:** Matching and mismatched new-password confirmation values.
+- **Status:** planned
+- **Automation:** @manual
+- **Manual reason:** The write path needs the dedicated test account; `Change Password` was not clicked.
+
+### Scenario my-account.10: Invoice list and pagination
+- **SRS IDs:** FR-ACC-10
+- **Priority:** P1
+- **Tags:** @smoke | @critical
+- **Risk:** R-01
+- **Preconditions:** the team's test account has invoice data. Requires the team's dedicated test account, supplied outside this plan; the planner does not sign in.
+- **Steps:**
+  1. Open `/account/invoices` with the team's test account → expected: the list displays `Invoice Number`, `Billing Address`, `Invoice Date`, `Total`, and a `Details` link
+  2. Inspect pagination → expected: controls are labelled `Page-1` through `Page-11`
+- **Assertions:** All documented invoice columns, Details links, and pagination labels are present.
+- **Edge cases:** First page `Page-1`, last page `Page-11`, and intermediate pages.
+- **Status:** planned
+- **Automation:** @manual
+- **Manual reason:** Invoice list and pagination require a signed-in customer with account-owned invoice data.
+
+### Scenario my-account.11: Invoice details
+- **SRS IDs:** FR-ACC-11
+- **Priority:** P1
+- **Tags:** @critical | @regression
+- **Risk:** R-01
+- **Preconditions:** the team's test account has a displayed invoice. Requires the team's dedicated test account, supplied outside this plan; the planner does not sign in.
+- **Steps:**
+  1. Select `Details` for an invoice → expected: `/account/invoices/{id}` displays `General Information`, `Billing Address`, `Payment Information`, and a `Products` table
+  2. Inspect the sections and API-derived values → expected: General Information shows `Invoice Number`, `Invoice Date`, and `Total`; Billing Address shows `Street`, `Postal code`, `City`, `State`, and `Country`; the Products table shows `Quantity`, `Product`, `Price`, and `Total` populated from `invoicelines`
+- **Assertions:** The documented invoice sections and table fields are rendered with invoice API values.
+- **Edge cases:** Method-specific payment fields are displayed when present and omitted when absent.
+- **Status:** planned
+- **Automation:** @manual
+- **Manual reason:** Invoice details require a signed-in customer and account-owned invoice data.
+
+### Scenario my-account.12: Download invoice PDF
+- **SRS IDs:** FR-ACC-12
+- **Priority:** P2
+- **Tags:** @regression
+- **Risk:** R-01
+- **Preconditions:** the team's test account has open invoice details
+- **Steps:**
+  1. Inspect the invoice details action without selecting it → expected: `Download PDF` is provided
+  2. Planned only; not to be executed during planning. → expected: the application uses `GET /invoices/{invoice_number}/download-pdf-status` and `GET /invoices/{invoice_number}/download-pdf`
+- **Assertions:** The action is present and the two documented PDF endpoints are used.
+- **Edge cases:** Download status unavailable or the PDF file unavailable are not specified in the SRS.
+- **Status:** planned
+- **Automation:** @manual
+- **Manual reason:** A signed-in customer and invoice are required; `Download PDF` was not clicked.
+
+### Scenario my-account.13: Messages empty state
+- **SRS IDs:** FR-ACC-13
+- **Priority:** P2
+- **Tags:** @regression
+- **Risk:** R-01
+- **Preconditions:** the team's test account has no messages and `GET /messages` returns no customer messages. Requires the team's dedicated test account, supplied outside this plan; the planner does not sign in.
+- **Steps:**
+  1. Open `/account/messages` with the team's test account → expected: the page displays `There are no messages yet. Navigate to the contact form and fill out the form.`
+- **Assertions:** The exact empty-state text is displayed when the messages API returns no messages.
+- **Edge cases:** No-message result versus an account with at least one message.
+- **Status:** planned
+- **Automation:** @manual
+- **Manual reason:** The messages API and empty state require a signed-in customer with account-owned message state.
+
+### Scenario my-account.14: Message detail
+- **SRS IDs:** FR-ACC-14
+- **Priority:** P2
+- **Tags:** @regression
+- **Risk:** R-01
+- **Preconditions:** the team's test account has a customer message. Requires the team's dedicated test account, supplied outside this plan; the planner does not sign in.
+- **Steps:**
+  1. Select a customer message → expected: the message detail displays its `subject`, `message`, and `status`
+- **Assertions:** The subject, message text, and status fields are present in the detail view.
+- **Edge cases:** Selecting a message and navigating back to the messages list are not specified by field boundaries.
+- **Status:** planned
+- **Automation:** @manual
+- **Manual reason:** Message detail behavior requires a signed-in customer and account-owned message data.
+
+### Scenario my-account.15: Guest account routes redirect to login
+- **SRS IDs:** FR-ACC-15
+- **Priority:** P1
+- **Tags:** @smoke | @critical
+- **Risk:** none
+- **Preconditions:** guest/fresh state
+- **Steps:**
+  1. Navigate to `/account` → expected: browser redirects to `/auth/login`; exact text seen: `Login`, `Sign in`, `Email address *`, and `Password *`
+  2. Navigate to `/account/favorites` → expected: browser redirects to `/auth/login`
+  3. Navigate to `/account/profile` → expected: browser redirects to `/auth/login`
+  4. Navigate to `/account/invoices` → expected: browser redirects to `/auth/login`
+  5. Navigate to `/account/messages` → expected: browser redirects to `/auth/login`
+- **Assertions:** All five routes end on `https://practicesoftwaretesting.com/auth/login`.
+- **Edge cases:** Direct navigation to each protected route in a guest session.
+- **Status:** observed (exact text seen in the browser: `Login`, `Sign in`, `Email address *`, `Password *`)
+- **Automation:** @automated
+
+**Not covered (and why):**
+- Signed-in account overview, favorites, profile, password, invoice, and messages behavior, because this run did not sign in and did not use credentials.
+- Favorite add/remove, profile update, password change, and PDF download execution, because these controls require the dedicated test account and write or download state.
