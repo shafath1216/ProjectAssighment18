@@ -54,7 +54,7 @@ test.describe('Product catalog', () => {
     await page.getByRole('textbox').fill('nonexistentxyz999');
     await catalog.searchButton.click();
 
-    await expect(page.getByText('Searched for: nonexistentxyz999', { exact: true })).toBeVisible();
+    await expect(page.getByRole('heading', { name: 'Searched for: nonexistentxyz999', exact: true })).toBeVisible();
     await expect(page.getByText("0 products found for 'nonexistentxyz999'", { exact: true })).toBeVisible();
     await expect(page.getByText('There are no products found.', { exact: true })).toBeVisible();
   });

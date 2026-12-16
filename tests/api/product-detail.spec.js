@@ -1,6 +1,5 @@
 import { test, expect } from '@playwright/test';
 import { ApiClient } from '../../src/api/client.js';
-import catalog from '../data/api-catalog.json' with { type: 'json' };
 
 function expectProductResponse(body) {
   expect(body).toEqual(expect.objectContaining({
@@ -16,10 +15,25 @@ function expectProductResponse(body) {
   }));
 }
 
+async function getFirstProductId(api) {
+  const response = await api.get('/products');
+  expect(response.status()).toBe(200);
+  const body = await response.json();
+  expect(body).toEqual(expect.objectContaining({
+    data: expect.any(Array),
+  }));
+  expect(body.data.length).toBeGreaterThan(0);
+  expect(body.data[0]).toEqual(expect.objectContaining({
+    id: expect.any(String),
+  }));
+  return body.data[0].id;
+}
+
 test.describe('Product detail API', () => {
   test('API-05;FR-CAT-30 product detail existing ID @critical', async ({ request }) => {
     const api = new ApiClient(request);
-    const response = await api.get(`/products/${catalog.existingProductId}`);
+    const productId = await getFirstProductId(api);
+    const response = await api.get(`/products/${productId}`);
     expect(response.status()).toBe(200);
     expectProductResponse(await response.json());
   });
@@ -32,7 +46,8 @@ test.describe('Product detail API', () => {
 
   test('FR-CAT-38 related products for an existing product @regression', async ({ request }) => {
     const api = new ApiClient(request);
-    const response = await api.get(`/products/${catalog.existingProductId}/related`);
+    const productId = await getFirstProductId(api);
+    const response = await api.get(`/products/${productId}/related`);
     expect(response.status()).toBe(200);
     const body = await response.json();
     expect(body).toEqual(expect.any(Array));
