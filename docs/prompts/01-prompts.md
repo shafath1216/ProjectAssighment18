@@ -466,3 +466,17 @@ Use the source descriptions from docs/01-srs.md and docs/07-qa-strategy.md, copy
 
 Then add a "## Test plan overview" heading above the overview subsections, change those headings to "###", change Entry, Exit and Suspension subheadings to "####", add [verify] after "83 of 83 P1 SRS requirements", and preserve docs/11-summary.md in Deliverables.
 ```
+
+### Acceptance feature corrections — password recovery and payment checks
+
+```
+Edit only the files in docs/09-acceptance/. Do not change docs/08-test-plan.md, docs/10-test-cases.csv, or any other file.
+
+1. In login.feature, scenario "Password recovery with registered email" (FR-AUTH-10, FR-AUTH-12), replace the expected password-reset Then line with:
+   Then the response documents that the password is reset to the documented value [verify: FR-AUTH-12 states welcome02]
+   Do not put TEST_USER_PASSWORD in an expected result. Keep @manual and the Given line about the dedicated test account.
+2. In cart-checkout.feature, check scenarios using "Given instructor approval and the permitted scope to inspect the Payment step" against their plan rows. Ensure plan-manual scenarios have @manual, not @automated. Do not change payment-method selection steps.
+3. Ensure every scenario in all acceptance files has exactly one of @automated or @manual, matching its plan row. Do not add scenarios or change other expected results.
+
+Report scenario totals per file, overall @automated and @manual counts, each change by file and scenario, and show changed lines. Do not commit.
+```
