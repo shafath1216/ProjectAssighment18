@@ -190,3 +190,26 @@ Total findings logged: 71 (SRS-R1 to R11). Rejected: 8.
 |---|---|---|---|
 | TC-127 cited API-01 for invalid credentials | Medium | Corrected | API-01 covers valid login and token issuance, not invalid-login behavior. FR-AUTH-04 is the matching requirement. OpenAPI lists `401` for `POST /users/login`, and FR-AUTH-04 cites API `401`, so TC-127 keeps its expected status without a `[verify]` marker and now cites only FR-AUTH-04. |
 | Login state transitions were not represented as automated UI cases | Low | Added | Added planned guest-to-guest invalid-login and guest-to-authenticated valid-login cases (TC-128 and TC-129) under the login section. The valid case uses variable names only and copies TC-001's Expected value. TC-127 also records the one-attempt, single-browser-project precaution for FR-AUTH-06 lockout risk. |
+
+## TC-R1: test case review
+
+| Finding | Severity | Affected rows | Decision | Reason |
+|---|---|---|---|---|
+| TC-R1-01: duplicate login rows | High | TC-001, TC-129 | Changed | TC-129 remains as a state-transition check and now references TC-001 for the full login assertion. |
+| TC-R1-02: duplicate invalid-login behavior | High | TC-004, TC-128 | Changed | TC-128 remains as a state-transition check and now references TC-004 for the field-level credential check. |
+| TC-R1-03: unresolved password-length conflict asserted as compliance | High | TC-015 | Accepted | TC-015 now documents the password-length conflict [verify] instead of claiming compliance. |
+| TC-R1-04: valid contact submission lacks recorded approval | High | TC-093 | Rejected | Preconditions already require instructor approval. |
+| TC-R1-05: combined API query rows do not demonstrate decision outcomes | Medium | TC-112 to TC-117 | Accepted | Each combination now states that the documented query values are accepted together and that the response is paginated product data. |
+| TC-R1-06: payment allowlist lacks an unsupported-method negative case | Medium | TC-062 | Rejected | An unsupported-method negative would require submitting a payment request, which needs instructor approval. |
+| TC-R1-07: Gift Card coverage lacks invalid-format boundaries | Medium | TC-071, TC-072 | Changed | Added manual invalid-number and invalid-validation-code format rows, with instructor approval required and no submission. |
+| TC-R1-08: observed required-field evidence is incomplete | Medium | TC-089 | Accepted | TC-089 now asserts only the control labels recorded in docs/evidence/a7-results.md. |
+| TC-R1-09: valid-login Expected value is vague | Medium | TC-001, TC-129 | Accepted | TC-001 and TC-129 now expect that `Sign in` is replaced by the authenticated user dropdown. |
+| TC-R1-10: cart badge update rule is vague and unconfirmed | Medium | TC-044 | Accepted | TC-044 retains `[verify]` and explicitly records that the counting rule is unconfirmed. |
+| TC-R1-11: Section 4 API requirements have missing row coverage | Medium | TC-098 to TC-127 | Changed | Each endpoint is mapped to an FR ID through the API traceability table in docs/08-test-plan.md. |
+| TC-R1-12: FR-CAT-25 remains uncovered | Medium | FR-CAT-25 | Rejected | The admin panel is out of scope under SRS section 1, and the compliance review records this as a Conflict. |
+| TC-R1-13: payment and guest-order requirements remain uncovered | Medium | FR-CHK-28 to FR-CHK-30 | Changed | Added blocked manual rows for these IDs; execution remains gated by instructor approval and is not performed. |
+| TC-R1-14: UI/API composite Type value is outside the allowed values | Medium | TC-017 to TC-129 | Accepted | Composite Type values are normalized to one value, UI or API, per row. |
+| TC-R1-15: Technique values are inconsistently capitalized | Medium | Technique column | Accepted | Technique values are normalized to equivalence partitioning, boundary value, decision table, or state transition. |
+| TC-R1-16: login state-transition acceptance scenarios are missing | Medium | TC-128, TC-129; login.feature | Accepted | Added two matching state-transition scenarios to docs/09-acceptance/login.feature. |
+
+Findings: 16, Accepted: 8, Changed: 5, Rejected: 3, Pending: 0

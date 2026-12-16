@@ -84,7 +84,7 @@ Repository files for B1 to B11 as named in the brief: `docs/01-srs.md`, `docs/09
 - **Steps:**
   1. Open `/auth/login` and enter the team's registered email and password → the form accepts the credentials.
   2. Select `Login` → expected: `Sign in` is replaced by the authenticated user dropdown and `POST /users/login` returns `200` with `access_token`, `token_type` = `Bearer` and `expires_in`.
-- **Assertions:** Authentication succeeds and no success UI or API behavior is altered.
+- **Assertions:** `Sign in` is replaced by the authenticated user dropdown.
 - **Edge cases:** Valid registered customer credentials only.
 - **Status:** planned
 - **Automation:** @manual
@@ -288,7 +288,7 @@ Repository files for B1 to B11 as named in the brief: `docs/01-srs.md`, `docs/09
   1. Submit `POST /users/register` with a 7-character password or an 8-character password missing an uppercase letter, lowercase letter, number, or symbol → expected: the request is rejected.
   2. Submit `POST /users/register` with an 8-character password containing all four character types → expected: the length and character checks pass.
   3. Compare the `/auth/register` form and `POST /users/register` using a 6-character password → expected: both enforce the same minimum length; [verify: the UI/API minimum-length conflict is unresolved].
-- **Assertions:** The form and API enforce the same minimum password length and the password must contain uppercase, lowercase, a number, and a symbol.
+- **Assertions:** Documents the password-length conflict [verify].
 - **Edge cases:** 6/7/8 characters; missing uppercase, lowercase, number, or symbol.
 - **Status:** [verify: the UI/API minimum-length conflict is unresolved (R-03)]
 - **Automation:** @manual
@@ -336,7 +336,7 @@ Repository files for B1 to B11 as named in the brief: `docs/01-srs.md`, `docs/09
 - **Steps:**
   1. Open `/auth/login` and enter TEST_USER_EMAIL and TEST_USER_PASSWORD → the form accepts the credentials.
   2. Select `Login` → expected: `Sign in` is replaced by the authenticated user dropdown and `POST /users/login` returns `200` with `access_token`, `token_type` = `Bearer` and `expires_in`.
-- **Assertions:** Authentication succeeds and no success UI or API behavior is altered.
+- **Assertions:** `Sign in` is replaced by the authenticated user dropdown.
 - **Edge cases:** Valid registered-customer credentials from the guest state.
 - **Status:** planned
 - **Automation:** @automated
@@ -739,7 +739,7 @@ Repository files for B1 to B11 as named in the brief: `docs/01-srs.md`, `docs/09
 - **Steps:**
   1. Note the header cart badge count N.
   2. Add quantity Q successfully from an in-stock product detail → expected: the header cart badge displays the updated item count.
-- **Assertions:** The badge update rule is confirmed by comparing the prior count N with the post-add count.
+- **Assertions:** The counting rule is unconfirmed; the prior count N and post-add count cannot determine whether units or distinct cart lines are counted.
 - **Edge cases:** Total units versus distinct cart lines.
 - **Status:** [verify: badge count rule and whether it counts units or distinct lines are not confirmed]
 - **Automation:** @manual
@@ -1202,6 +1202,38 @@ Repository files for B1 to B11 as named in the brief: `docs/01-srs.md`, `docs/09
 - **Automation:** @manual
 - **Manual reason:** Requires owned cart state and the quantity endpoint write, prohibited in this run.
 
+### Scenario cart-checkout.32: Invalid Gift Card number format
+- **SRS IDs:** FR-CHK-26
+- **Priority:** P2
+- **Tags:** @regression
+- **Risk:** none
+- **Preconditions:** requires instructor approval; no submission
+- **Type:** UI
+- **Technique:** boundary value
+- **Test data:** 15-character and 17-character Gift Card number values
+- **Steps:** Inspect or enter invalid Gift Card number values of 15 or 17 characters → expected: the format is rejected or identified by validation [verify: invalid-format enforcement not confirmed].
+- **Assertions:** Invalid Gift Card number formatting is rejected or identified without submitting payment.
+- **Edge cases:** Values below and above the documented 16-character format.
+- **Status:** planned
+- **Automation:** @manual
+- **Manual reason:** Instructor approval is required and no payment submission is permitted.
+
+### Scenario cart-checkout.33: Invalid Gift Card validation code format
+- **SRS IDs:** FR-CHK-26
+- **Priority:** P2
+- **Tags:** @regression
+- **Risk:** none
+- **Preconditions:** requires instructor approval; no submission
+- **Type:** UI
+- **Technique:** boundary value
+- **Test data:** 3-character and 5-character validation codes
+- **Steps:** Inspect or enter Validation Code values of 3 or 5 characters → expected: the format is rejected or identified by validation [verify: invalid-format enforcement not confirmed].
+- **Assertions:** Invalid Validation Code formatting is rejected or identified without submitting payment.
+- **Edge cases:** Values below and above the documented 4-character format.
+- **Status:** planned
+- **Automation:** @manual
+- **Manual reason:** Instructor approval is required and no payment submission is permitted.
+
 **Not covered (and why):**
 - Payment-step UI and payment submission beyond the permitted checkout scope.
 - Real guest identities, credentials, cart writes, removals, quantities, payment checks, and order submissions.
@@ -1441,9 +1473,9 @@ Repository files for B1 to B11 as named in the brief: `docs/01-srs.md`, `docs/09
 - **Risk:** none
 - **Preconditions:** guest/fresh state
 - **Steps:**
-  1. Open `/contact` → expected: the page displays `First name`, `Last name`, `Email address`, `Subject`, `Message`, `Attachment`, and a `Send` button; First name and Last name are separate required fields.
+  1. Open `/contact` → expected: the page displays `First name`, `Last name`, `Email address`, `Subject`, `Message`, `Attachment`, and a `Send` button.
 - **Assertions:** The recorded control labels are present: `First name`, `Last name`, `Email address`, `Subject`, `Message *`, `Attachment`, and `Send`.
-- **Edge cases:** First name and Last name remain distinct required fields.
+- **Edge cases:** Confirm only the labels recorded in the evidence.
 - **Status:** observed (exact text recorded in `docs/evidence/a7-results.md`: `First name`, `Last name`, `Email address`, `Subject`, `Message *`, `Attachment`, `Send`)
 - **Automation:** @automated
 
@@ -1795,8 +1827,8 @@ FR-CAT-16 is not mapped to an API case because clearing the search field is a UI
 - **Technique:** decision table
 - **Test data:** by_brand=1&sort=name,asc
 - **Preconditions:** The public API is available; requests are read-only and use no authentication.
-- **Steps:** Send GET /products?by_brand=1&sort=name,asc → expected: HTTP 200; the body conforms to PaginatedProductResponse and returned product items conform to ProductResponse.
-- **Assertions:** HTTP 200; the body conforms to PaginatedProductResponse and returned product items conform to ProductResponse.
+- **Steps:** Send GET /products?by_brand=1&sort=name,asc → expected: HTTP 200; by_brand=1 and sort=name,asc are accepted together and the response is paginated product data.
+- **Assertions:** HTTP 200; by_brand=1 and sort=name,asc are accepted together and the response is paginated product data.
 - **Edge cases:** Optional query values are combined; no AND/OR or combined filtering result is asserted.
 - **Status:** planned
 - **Automation:** @automated
@@ -1810,8 +1842,8 @@ FR-CAT-16 is not mapped to an API case because clearing the search field is a UI
 - **Technique:** decision table
 - **Test data:** by_category=1&sort=price,desc
 - **Preconditions:** The public API is available; requests are read-only and use no authentication.
-- **Steps:** Send GET /products?by_category=1&sort=price,desc → expected: HTTP 200; the body conforms to PaginatedProductResponse and returned product items conform to ProductResponse.
-- **Assertions:** HTTP 200; the body conforms to PaginatedProductResponse and returned product items conform to ProductResponse.
+- **Steps:** Send GET /products?by_category=1&sort=price,desc → expected: HTTP 200; by_category=1 and sort=price,desc are accepted together and the response is paginated product data.
+- **Assertions:** HTTP 200; by_category=1 and sort=price,desc are accepted together and the response is paginated product data.
 - **Edge cases:** Optional query values are combined; no AND/OR or combined filtering result is asserted.
 - **Status:** planned
 - **Automation:** @automated
@@ -1825,8 +1857,8 @@ FR-CAT-16 is not mapped to an API case because clearing the search field is a UI
 - **Technique:** decision table
 - **Test data:** is_rental=true&page=1
 - **Preconditions:** The public API is available; requests are read-only and use no authentication.
-- **Steps:** Send GET /products?is_rental=true&page=1 → expected: HTTP 200; the body conforms to PaginatedProductResponse and returned product items conform to ProductResponse.
-- **Assertions:** HTTP 200; the body conforms to PaginatedProductResponse and returned product items conform to ProductResponse.
+- **Steps:** Send GET /products?is_rental=true&page=1 → expected: HTTP 200; is_rental=true and page=1 are accepted together and the response is paginated product data.
+- **Assertions:** HTTP 200; is_rental=true and page=1 are accepted together and the response is paginated product data.
 - **Edge cases:** Optional query values are combined; no AND/OR or combined filtering result is asserted.
 - **Status:** planned
 - **Automation:** @automated
@@ -1840,8 +1872,8 @@ FR-CAT-16 is not mapped to an API case because clearing the search field is a UI
 - **Technique:** decision table
 - **Test data:** between=price,10,30&page=2
 - **Preconditions:** The public API is available; requests are read-only and use no authentication.
-- **Steps:** Send GET /products?between=price,10,30&page=2 → expected: HTTP 200; the body conforms to PaginatedProductResponse and returned product items conform to ProductResponse.
-- **Assertions:** HTTP 200; the body conforms to PaginatedProductResponse and returned product items conform to ProductResponse.
+- **Steps:** Send GET /products?between=price,10,30&page=2 → expected: HTTP 200; between=price,10,30 and page=2 are accepted together and the response is paginated product data.
+- **Assertions:** HTTP 200; between=price,10,30 and page=2 are accepted together and the response is paginated product data.
 - **Edge cases:** Optional query values are combined; no AND/OR or combined filtering result is asserted.
 - **Status:** planned
 - **Automation:** @automated
@@ -1855,8 +1887,8 @@ FR-CAT-16 is not mapped to an API case because clearing the search field is a UI
 - **Technique:** decision table
 - **Test data:** by_brand=1&by_category=1
 - **Preconditions:** The public API is available; requests are read-only and use no authentication.
-- **Steps:** Send GET /products?by_brand=1&by_category=1 → expected: HTTP 200; the body conforms to PaginatedProductResponse and returned product items conform to ProductResponse.
-- **Assertions:** HTTP 200; the body conforms to PaginatedProductResponse and returned product items conform to ProductResponse.
+- **Steps:** Send GET /products?by_brand=1&by_category=1 → expected: HTTP 200; by_brand=1 and by_category=1 are accepted together and the response is paginated product data.
+- **Assertions:** HTTP 200; by_brand=1 and by_category=1 are accepted together and the response is paginated product data.
 - **Edge cases:** Optional query values are combined; no AND/OR or combined filtering result is asserted.
 - **Status:** planned
 - **Automation:** @automated
@@ -1870,8 +1902,8 @@ FR-CAT-16 is not mapped to an API case because clearing the search field is a UI
 - **Technique:** decision table
 - **Test data:** is_rental=false&sort=price,asc&page=1
 - **Preconditions:** The public API is available; requests are read-only and use no authentication.
-- **Steps:** Send GET /products?is_rental=false&sort=price,asc&page=1 → expected: HTTP 200; the body conforms to PaginatedProductResponse and returned product items conform to ProductResponse.
-- **Assertions:** HTTP 200; the body conforms to PaginatedProductResponse and returned product items conform to ProductResponse.
+- **Steps:** Send GET /products?is_rental=false&sort=price,asc&page=1 → expected: HTTP 200; is_rental=false, sort=price,asc and page=1 are accepted together and the response is paginated product data.
+- **Assertions:** HTTP 200; is_rental=false, sort=price,asc and page=1 are accepted together and the response is paginated product data.
 - **Edge cases:** Optional query values are combined; no AND/OR or combined filtering result is asserted.
 - **Status:** planned
 - **Automation:** @automated

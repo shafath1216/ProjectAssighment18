@@ -34,6 +34,22 @@ Feature: Login and registration
     Then the form shows "Invalid email or password"
     And no token is issued
 
+  @critical @regression @automated @login-registration
+  # SRS: FR-AUTH-04
+  Scenario: Invalid credentials preserve guest state
+    Given a guest session on "/auth/login"
+    When I enter invalid@example.invalid and invalid-non-personal-value and select "Login"
+    Then the form shows "Invalid email or password"
+    And the user remains a guest
+    And no token is issued
+
+  @smoke @critical @automated @login-registration
+  # SRS: FR-AUTH-01
+  Scenario: Valid login transition from guest state
+    Given a guest session on "/auth/login"
+    When I enter "TEST_USER_EMAIL" and "TEST_USER_PASSWORD" and select "Login"
+    Then "Sign in" is replaced by the authenticated user dropdown
+
   @regression @manual @login-registration
   # SRS: FR-AUTH-05
   Scenario: Disabled account login
