@@ -1323,3 +1323,134 @@
 **Not covered (and why):**
 - Signed-in account overview, favorites, profile, password, invoice, and messages behavior, because this run did not sign in and did not use credentials.
 - Favorite add/remove, profile update, password change, and PDF download execution, because these controls require the dedicated test account and write or download state.
+
+## Contact form
+
+### Scenario contact.1: Contact form controls and separate required names
+- **SRS IDs:** FR-CON-01, FR-CON-12
+- **Priority:** P1
+- **Tags:** @smoke
+- **Risk:** none
+- **Preconditions:** guest/fresh state
+- **Steps:**
+  1. Open `/contact` → expected: the page displays `First name`, `Last name`, `Email address`, `Subject`, `Message`, `Attachment`, and a `Send` button; First name and Last name are separate required fields.
+- **Assertions:** The named controls are present; the first- and last-name fields have separate labels and required placeholders `Your first name *` and `Your last name *`.
+- **Edge cases:** First name and Last name remain distinct required fields.
+- **Status:** observed (exact text recorded in `docs/evidence/a7-results.md`: `First name`, `Last name`, `Email address`, `Subject`, `Message`, `Attachment`, `Send`)
+- **Automation:** @automated
+
+### Scenario contact.2: Subject options
+- **SRS IDs:** FR-CON-02
+- **Priority:** P1
+- **Tags:** @regression
+- **Risk:** none
+- **Preconditions:** guest/fresh state on `/contact`
+- **Steps:**
+  1. Open the Subject selector → expected: the options are `Customer service`, `Webmaster`, `Return`, `Payments`, `Warranty`, and `Status of my order`.
+- **Assertions:** The Subject selector exposes all six specified options.
+- **Edge cases:** Verify the complete option set, including the multiword `Status of my order`.
+- **Status:** planned
+- **Automation:** @automated
+
+### Scenario contact.3: Empty form required-field validation
+- **SRS IDs:** FR-CON-03, FR-CON-04, FR-CON-05, FR-CON-06, FR-CON-07
+- **Priority:** P1
+- **Tags:** @smoke | @critical
+- **Risk:** none
+- **Preconditions:** guest/fresh state with all contact fields empty. Validation-only: a Send click with empty fields, no data entered.
+- **Steps:**
+  1. Select `Send` with all fields empty → expected: `First name is required`, `Last name is required`, `Email is required`, `Subject is required`, and `Message is required` are displayed.
+- **Assertions:** Each of the five exact required messages is displayed after empty submission.
+- **Edge cases:** All five required fields empty in the same submission.
+- **Status:** planned
+- **Automation:** @automated
+
+### Scenario contact.4: Guest submission requires an email address
+- **SRS IDs:** FR-CON-08
+- **Priority:** P1
+- **Tags:** @regression
+- **Risk:** none
+- **Preconditions:** guest/fresh state on `/contact`
+- **Steps:**
+  1. Leave Email address empty and populate the other required fields with non-personal test values, without submitting → select Send → expected: submission is blocked and Email is required is displayed.
+- **Assertions:** The guest submission remains blocked while Email address is empty and the required-email message is displayed.
+- **Edge cases:** Email address left empty while the other required fields are populated.
+- **Status:** planned
+- **Automation:** @manual
+- **Manual reason:** This rejection case was not exercised; API rejection behavior and Attachment file enforcement are unconfirmed, and no contact data was submitted.
+  - Not executed during planning; the Send step with populated fields is deferred to B6.
+
+### Scenario contact.5: Send contact request
+- **SRS IDs:** FR-CON-09
+- **Priority:** P1
+- **Tags:** @regression | @manual
+- **Risk:** R-01
+- **Preconditions:** guest/fresh state and requires instructor approval and approved synthetic contact data
+- **Steps:**
+  1. Using approved synthetic contact data, select `Send` → expected: the application calls `POST /messages` using `ContactRequest`; a successful API response is `200` with `success: true`.
+- **Assertions:** Verify the documented request and success response only in an approved isolated test setup.
+- **Edge cases:** Successful response is `200` with `success: true`; response behavior was not verified in this run.
+- **Status:** planned
+- **Automation:** @manual
+- **Manual reason:** This requires valid contact data and a successful message write, neither of which may be performed in this exploration; API rejection behavior and Attachment file enforcement are unconfirmed.
+
+### Scenario contact.6: API Subject maximum length rejection
+- **SRS IDs:** FR-CON-10
+- **Priority:** P1
+- **Tags:** @regression | @flaky-risk | @manual
+- **Risk:** R-04
+- **Preconditions:** guest/fresh state and approved isolated API test setup
+- **Steps:**
+  1. Submit an API `ContactRequest` with a 121-character subject → expected: the request is rejected [verify: rejection status and response are undocumented].
+- **Assertions:** Verify rejection only after the API rejection contract is confirmed; do not assume a status or response body.
+- **Edge cases:** The documented API maximum is 120 characters; test the 120-character boundary and 121-character over-limit value. The UI Subject selector is a dropdown, not free text.
+- **Status:** planned
+- **Automation:** @manual
+- **Manual reason:** API rejection behavior is unconfirmed and the UI dropdown cannot enter a 121-character subject; Attachment file enforcement is also unconfirmed.
+
+### Scenario contact.7: API Message maximum length rejection
+- **SRS IDs:** FR-CON-11
+- **Priority:** P1
+- **Tags:** @regression | @flaky-risk | @manual
+- **Risk:** R-04
+- **Preconditions:** guest/fresh state and approved isolated API test setup
+- **Steps:**
+  1. Submit an API `ContactRequest` with a 251-character message → expected: the request is rejected [verify: rejection status and response are undocumented].
+- **Assertions:** Verify rejection only after the API rejection contract is confirmed; do not assume a status or response body.
+- **Edge cases:** The documented API maximum is 250 characters; compare the 250-character boundary with the 251-character over-limit value.
+- **Status:** planned
+- **Automation:** @manual
+- **Manual reason:** API rejection behavior is unconfirmed and this request was not submitted; Attachment file enforcement is also unconfirmed.
+
+### Scenario contact.8: API Email maximum length rejection
+- **SRS IDs:** FR-CON-13
+- **Priority:** P1
+- **Tags:** @regression | @flaky-risk | @manual
+- **Risk:** R-04
+- **Preconditions:** guest/fresh state and approved isolated API test setup
+- **Steps:**
+  1. Submit a contact request with a 257-character Email address → expected: the request is rejected [verify: rejection status and response are undocumented].
+- **Assertions:** Verify rejection only after the API rejection contract is confirmed; do not assume a status or response body.
+- **Edge cases:** The documented API maximum is 256 characters; compare the 256-character boundary with the 257-character over-limit value.
+- **Status:** planned
+- **Automation:** @manual
+- **Manual reason:** API rejection behavior is unconfirmed and this request was not submitted; Attachment file enforcement is also unconfirmed.
+
+### Scenario contact.9: Attachment file-rule text
+- **SRS IDs:** FR-CON-14
+- **Priority:** P2
+- **Tags:** @regression
+- **Risk:** none
+- **Preconditions:** guest/fresh state on `/contact`; no file attached
+- **Steps:**
+  1. Inspect the Attachment control → expected: it displays `Only files with the txt extension are allowed, and files must be 0kb.`
+- **Assertions:** The exact file-rule text is displayed beside the Attachment control.
+- **Edge cases:** The SRS specifies `.txt` and 0 KB as the displayed rule; actual file enforcement is unconfirmed and no file is selected.
+- **Status:** planned
+- **Automation:** @automated
+
+**Not covered (and why):**
+- FR-CON-08 behavior with all other required values populated; this was kept planned and manual as requested.
+- Successful contact submission and any API response, because valid contact data and a successful message write were not submitted.
+- API over-limit rejection responses for Subject, Message, and Email; the rejection behavior is undocumented/unconfirmed (R-04).
+- Attachment upload or enforcement of the `.txt` and 0 KB rule; no file was attached and enforcement is unconfirmed.
