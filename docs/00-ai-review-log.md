@@ -120,6 +120,12 @@ SRS-R7 recorded an earlier confirmation and tag removal. The current SRS reopens
 
 ---
 
+## API-R1: Catalog endpoint traceability
+
+| Finding | Severity | Decision | Reason |
+|---|---|---|---|
+| The OpenAPI documents catalog read endpoints without dedicated Section 4 API IDs | Medium | Mapped to existing functional IDs | Mapped `GET /products/search` to FR-CAT-15, `GET /categories` to FR-CAT-02 and FR-CAT-18–20, `GET /brands` to FR-CAT-22–23, and `GET /products/{productId}/related` to FR-CAT-38. The checks are API-side support for those functional requirements; no new SRS IDs were added. FR-CAT-16 remains UI-only because clearing search state is not endpoint behavior. |
+
 ## Rejected findings
 
 | Rejected Copilot suggestion | Decision | Reason / evidence |

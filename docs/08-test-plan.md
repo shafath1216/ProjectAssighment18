@@ -1529,3 +1529,16 @@ Repository files for B1 to B11 as named in the brief: `docs/01-srs.md`, `docs/09
 - Successful contact submission and any API response, because valid contact data and a successful message write were not submitted.
 - API over-limit rejection responses for Subject, Message, and Email; the rejection behavior is undocumented/unconfirmed (R-04).
 - Attachment upload or enforcement of the `.txt` and 0 KB rule; no file was attached and enforcement is unconfirmed.
+
+## API
+
+### API traceability mapping
+
+| Endpoint | SRS IDs | Source |
+|---|---|---|
+| `GET /products/search` | FR-CAT-15 | `docs/evidence/openapi.json#/paths/~1products~1search/get` |
+| `GET /categories` | FR-CAT-02, FR-CAT-18, FR-CAT-19, FR-CAT-20 | `docs/evidence/openapi.json#/paths/~1categories/get` |
+| `GET /brands` | FR-CAT-22, FR-CAT-23 | `docs/evidence/openapi.json#/paths/~1brands/get` |
+| `GET /products/{productId}/related` | FR-CAT-38 | `docs/evidence/openapi.json#/paths/~1products~1{productId}~1related/get` |
+
+FR-CAT-16 is not mapped to an API case because clearing the search field is a UI-state action, not behavior of `GET /products/search`.
