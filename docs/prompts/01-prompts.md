@@ -509,3 +509,26 @@ Apply all TC-R1 reviewer decisions:
 
 Show the log section, changed rows, and new scenarios. Do not commit.
 ```
+
+### Automation framework setup
+
+```
+Set up the Playwright automation framework while editing only:
+- playwright.config.js
+- src/pages/BasePage.js
+- src/pages/LoginPage.js
+- src/pages/CatalogPage.js
+- src/api/client.js
+- src/fixtures/auth.setup.js
+- .gitignore
+
+Do not edit docs/ or tests/ and do not create test files.
+
+Confirm baseURL https://practicesoftwaretesting.com, testDir tests, three projects (chromium/firefox/webkit), and HTML reporting.
+Create BasePage and two page objects with Playwright locator conventions and no assertions.
+Create an API client for https://api.practicesoftwaretesting.com.
+Create an authentication setup that validates TEST_USER_EMAIL and TEST_USER_PASSWORD and writes storage-state.json.
+Ensure .env, storage-state.json, and .playwright-cli/ are ignored.
+
+Report changed files, ignore coverage, and npx playwright test --list output. Do not commit.
+```
