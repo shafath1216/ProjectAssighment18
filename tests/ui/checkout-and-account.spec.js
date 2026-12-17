@@ -18,30 +18,35 @@ test.describe('Checkout and account', () => {
     await expect(steps.nth(3)).toContainText('Payment');
   });
 
-  test('FR-ACC-15 guest account routes redirect to login @smoke', async ({ page }) => {
-    const account = new AccountPage(page);
+  test.describe('Guest account routes', () => {
+    // Guest test: must not inherit the signed-in storage state from auth setup.
+    test.use({ storageState: { cookies: [], origins: [] } });
 
-    await test.step('Navigate to the protected account routes', async () => {
-      await account.goto();
-      await expect(page).toHaveURL(/\/auth\/login$/);
+    test('FR-ACC-15 guest account routes redirect to login @smoke', async ({ page }) => {
+      const account = new AccountPage(page);
+
+      await test.step('Navigate to the protected account routes', async () => {
+        await account.goto();
+        await expect(page).toHaveURL(/\/auth\/login$/);
+        await expect(page.getByRole('heading', { name: 'Login', exact: true })).toBeVisible();
+        await expect(page.getByText('Sign in', { exact: true }).first()).toBeVisible();
+        await expect(page.getByLabel('Email address', { exact: false })).toBeVisible();
+        await expect(page.getByLabel('Password *', { exact: true })).toBeVisible();
+
+        await account.goto('favorites');
+        await expect(page).toHaveURL(/\/auth\/login$/);
+
+        await account.goto('profile');
+        await expect(page).toHaveURL(/\/auth\/login$/);
+
+        await account.goto('invoices');
+        await expect(page).toHaveURL(/\/auth\/login$/);
+
+        await account.goto('messages');
+        await expect(page).toHaveURL(/\/auth\/login$/);
+      });
+
       await expect(page.getByRole('heading', { name: 'Login', exact: true })).toBeVisible();
-      await expect(page.getByText('Sign in', { exact: true }).first()).toBeVisible();
-      await expect(page.getByLabel('Email address', { exact: false })).toBeVisible();
-      await expect(page.getByLabel('Password *', { exact: true })).toBeVisible();
-
-      await account.goto('favorites');
-      await expect(page).toHaveURL(/\/auth\/login$/);
-
-      await account.goto('profile');
-      await expect(page).toHaveURL(/\/auth\/login$/);
-
-      await account.goto('invoices');
-      await expect(page).toHaveURL(/\/auth\/login$/);
-
-      await account.goto('messages');
-      await expect(page).toHaveURL(/\/auth\/login$/);
     });
-
-    await expect(page.getByRole('heading', { name: 'Login', exact: true })).toBeVisible();
   });
 });

@@ -42,7 +42,7 @@ test.describe('Product catalog API', () => {
     expectPaginatedProductResponse(await response.json());
   });
 
-  test('API-04;FR-CAT-18 product list by category identifier @regression', async ({ request }) => {
+  test('API-04;FR-CAT-18 product list by category identifier @regression @flaky-risk', async ({ request }) => {
     // [verify] The identifier-to-category mapping is not documented.
     const api = new ApiClient(request);
     const response = await api.get(`/products${catalog.productListQueries.tc100}`);
