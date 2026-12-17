@@ -553,3 +553,48 @@ Run the smallest Playwright test command that covers tests/api/product-detail.sp
 ## 2026-12-17 — B6/B7 quarantine and CI
 
 Prompt: [Quarantine tags, CI workflow, and defect documentation](./02-quarantine-and-ci.md).
+
+## 2026-12-17 — CI known-defect tags and reporting
+
+### Known-defect test titles
+
+```text
+In tests/api/product-list.spec.js, add @known-defect to the price-asc test, the rental/sort/page test and the price-desc test (the price-desc test already has it, keep it). In tests/ui/e2e/journey.spec.js, add @known-defect to the E2E-JOURNEY test title. In tests/ui/e2e/data-isolation.spec.js, add @known-defect to the test title. In tests/ui/checkout-and-account.spec.js, add @known-defect to the FR-ACC-15 test title. Do not change any assertion. Then run npx playwright test --list --grep-invert "@known-defect|@flaky-risk" and report the count.
+```
+
+### Execution report update
+
+```text
+Update docs/11-execution-report.md. Do not change any test files or assertions.
+
+1. Add a section "CI run (green)" near the top with:
+   - Run URL: <RUN_URL>
+   - Command: npx playwright test --project=chromium --grep-invert "@known-defect|@flaky-risk"
+   - Result: 55 tests run, all passed
+   - Date: 2026-12-17
+
+2. Add a section "Tests excluded from CI" with one row per test:
+   | Test | Tag | Failure observed in CI run 50001890627 | Reason excluded | Link |
+   - API-04;FR-CAT-08 product list sort price asc | @known-defect | expect(...).toEqual failed: co2_rating null on product qa-rmxr98hce qayypopzvsrh Tasty Granite Shoes | Shared catalog contains a product with null co2_rating created by other automated test runs; see DEF-02 | DEF-02
+   - API-04;FR-CAT-04;FR-CAT-08;FR-CAT-26 product list rental, sort and page | @known-defect | same co2_rating null failure | same as above | DEF-02
+   - API-04;FR-CAT-07 product list sort price desc | @known-defect | co2_rating null failure in all three B8 runs | same as above | DEF-02
+   - E2E-JOURNEY log in, browse, add to cart, reach checkout, clean up @critical | @known-defect | "Combination Pliers" heading not visible on product page after navigating by ID | Failed on every attempt; cause not yet confirmed from trace. Excluded means CI does not cover the end-to-end checkout journey. | TBD
+   - FR-CHK-01 data isolation: cart is empty after cleanup @regression | @known-defect | Timed out waiting for .cart-state.json, which the journey writes | Depends on the journey; excluded with it | TBD
+   - FR-ACC-15 guest account routes redirect to login @smoke | @known-defect | /account/favorites did not redirect to login | Failed on every attempt; not confirmed whether app or test is wrong | TBD
+
+3. Under the table, add one sentence: "These tests are excluded from CI only. They still run locally with npx playwright test. Excluding the journey and FR-ACC-15 means CI does not cover checkout or guest route protection until they are fixed."
+
+Keep the existing content of the file unchanged. Only add these sections.
+```
+
+### Defect issue links
+
+```text
+Update docs/12-defect-summary.md. Only change the GitHub Issue lines, and do not change any other content.
+
+- DEF-01: replace "GitHub Issue: TODO" with "GitHub Issue: [shafath1216/ProjectAssighment18#1](https://github.com/shafath1216/ProjectAssighment18/issues/1)
+- DEF-02: replace "GitHub Issue: TODO" with "GitHub Issue: [shafath1216/ProjectAssighment18#2](https://github.com/shafath1216/ProjectAssighment18/issues/2)
+- DEF-CHK-01: replace "GitHub Issue: TODO" with "GitHub Issue: [shafath1216/ProjectAssighment18#3](https://github.com/shafath1216/ProjectAssighment18/issues/3)
+
+If DEF-CHK-02 is in the file with a TODO issue link, leave it unchanged. Then show me the lines that changed.
+```
