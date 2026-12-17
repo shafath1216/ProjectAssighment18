@@ -532,3 +532,24 @@ Ensure .env, storage-state.json, and .playwright-cli/ are ignored.
 
 Report changed files, ignore coverage, and npx playwright test --list output. Do not commit.
 ```
+
+### Product-detail API test implementation
+
+```
+Implement the product-detail API coverage in tests/api/product-detail.spec.js while following the project Playwright conventions.
+
+Import test and expect directly from @playwright/test, import ApiClient from src/api/client.js, and import the existing product fixture from tests/data/api-catalog.json with { type: 'json' }.
+
+Create read-only tests for:
+- API-05 and FR-CAT-30: GET /products/{existingProductId} returns 200 and a product response with id, name, description, price, is_location_offer, is_rental, in_stock, co2_rating, and is_eco_friendly with the observed JSON types.
+- API-05: GET /products/nonexistent-product-id returns 404.
+- FR-CAT-38: GET /products/{existingProductId}/related returns 200 and an array; verify that each item contains id, name, description, and price with the observed JSON types.
+
+Use the existing product ID from tests/data/api-catalog.json. Tag tests @critical or @regression according to their risk classification, and do not make write requests or edit documentation.
+
+Run the smallest Playwright test command that covers tests/api/product-detail.spec.js and report the result. Do not commit.
+```
+
+## 2026-12-17 — B6/B7 quarantine and CI
+
+Prompt: [Quarantine tags, CI workflow, and defect documentation](./02-quarantine-and-ci.md).

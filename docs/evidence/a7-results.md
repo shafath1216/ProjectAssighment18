@@ -26,6 +26,25 @@ Read-only browser checks. No login, form submission, cart addition, or order pla
 | Item | Page URL | Accessible name or label | Date checked | Status |
 |---|---|---|---|---|
 | Catalog product card list | `https://practicesoftwaretesting.com/` | Product-grid accessible name or heading: no accessible name found. Combination Pliers card: name `Combination Pliers`; price `$14.15`; CO₂ rating `CO₂: A B C D E`. | 2026-12-17 | checked, read-only |
+| First-page product card names | `https://practicesoftwaretesting.com/` | First card name `Combination Pliers` is a heading (level 5) with accessible name `Combination Pliers`. All nine visible first-page card names use the same heading (level 5) role. | 2026-12-17 | checked, read-only |
 | Catalog price-range control | `https://practicesoftwaretesting.com/` | Range-control labels: `ngx-slider` and `ngx-slider-max`. | 2026-12-17 | checked, read-only |
 | Product image | `https://practicesoftwaretesting.com/product/01MA0069GN7195DM686XTEYZY8` | Image alt text: `Combination Pliers`. | 2026-12-17 | checked, read-only |
 | Product description | `https://practicesoftwaretesting.com/product/01MA0069GN7195DM686XTEYZY8` | The description is in a paragraph with no heading or accessible label: no accessible name found. | 2026-12-17 | checked, read-only |
+| Catalog search field | `https://practicesoftwaretesting.com/` | Accessible name: `Search`. | 2026-12-17 | checked, read-only |
+| Catalog search submit control | `https://practicesoftwaretesting.com/` | Accessible name: `Search`. | 2026-12-17 | checked, read-only |
+| Search-state clear control | `https://practicesoftwaretesting.com/` | After searching `nonexistentxyz999`, accessible name: `X`. | 2026-12-17 | checked, read-only |
+| Catalog sort select | `https://practicesoftwaretesting.com/` | Accessible name: `sort`. Visible option labels: blank (selected), `Name (A - Z)`, `Name (Z - A)`, `Price (High - Low)`, `Price (Low - High)`, `CO₂ Rating (A - E)`, `CO₂ Rating (E - A)`. | 2026-12-17 | checked, read-only |
+| Category filter checkbox — Hand Tools | `https://practicesoftwaretesting.com/` | Accessible name: `Hand Tools`. | 2026-12-17 | checked, read-only |
+| Category filter checkbox — Power Tools | `https://practicesoftwaretesting.com/` | Accessible name: `Power Tools`. | 2026-12-17 | checked, read-only |
+| Category filter checkbox — Other | `https://practicesoftwaretesting.com/` | Accessible name: `Other`. | 2026-12-17 | checked, read-only |
+| Brand filter checkbox — ForgeFlex Tools | `https://practicesoftwaretesting.com/` | Accessible name: `ForgeFlex Tools`. | 2026-12-17 | checked, read-only |
+| Brand filter checkbox — MightyCraft Hardware | `https://practicesoftwaretesting.com/` | Accessible name: `MightyCraft Hardware`. | 2026-12-17 | checked, read-only |
+| Pagination control — Previous | `https://practicesoftwaretesting.com/` | Accessible name: `Previous`. | 2026-12-17 | checked, read-only |
+| Pagination control — Next | `https://practicesoftwaretesting.com/` | Accessible name: `Next`. | 2026-12-17 | checked, read-only |
+| Pagination control — page 1 | `https://practicesoftwaretesting.com/` | Role: button. Accessible name: `Page-1`. | 2026-12-17 | checked, read-only |
+| Pagination control — page 2 | `https://practicesoftwaretesting.com/` | Accessible name: `Page-2`. | 2026-12-17 | checked, read-only |
+| Pagination control — page 3 | `https://practicesoftwaretesting.com/` | Role: button. Accessible name: `Page-3`. | 2026-12-17 | checked, read-only |
+| Pagination control — page 4 | `https://practicesoftwaretesting.com/` | Role: button. Accessible name: `Page-4`. | 2026-12-17 | checked, read-only |
+| Pagination control — page 5 | `https://practicesoftwaretesting.com/` | Role: button. Accessible name: `Page-5`. | 2026-12-17 | checked, read-only |
+| First product card category text | `https://practicesoftwaretesting.com/` | No category text is present in the card's accessible contents; no role or accessible name found. | 2026-12-17 | checked, read-only |
+| First product card brand text | `https://practicesoftwaretesting.com/` | No brand text is present in the card's accessible contents; no role or accessible name found. | 2026-12-17 | checked, read-only |
