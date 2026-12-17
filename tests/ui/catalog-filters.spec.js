@@ -61,7 +61,7 @@ test.describe('Product catalog', () => {
     });
   });
 
-  test('FR-CAT-07;FR-CAT-08 descending and ascending price sort @regression', async ({ page }) => {
+  test('FR-CAT-07;FR-CAT-08 descending and ascending price sort @regression @flaky-risk', async ({ page }) => {
     const catalog = new CatalogPage(page);
 
     await test.step('Verify non-increasing prices for high-low sort', async () => {
@@ -86,7 +86,7 @@ test.describe('Product catalog', () => {
     });
   });
 
-  test('FR-CAT-11 blank sort restores the default product order @regression', async ({ page }) => {
+  test('FR-CAT-11 blank sort restores the default product order @regression @flaky-risk', async ({ page }) => {
     const catalog = new CatalogPage(page);
 
     await test.step('Open the catalog and capture default order', async () => {
