@@ -5,7 +5,7 @@ import { ApiClient } from '../../../src/api/client.js';
 
 const cartStatePath = 'tests/ui/e2e/.cart-state.json';
 
-test('FR-CHK-01 data isolation: cart is empty after cleanup @regression', async ({ request }) => {
+test('FR-CHK-01 data isolation: cart is empty after cleanup @regression @known-defect', async ({ request }) => {
   // The runner may start this file before the journey finishes cleanup.
   test.setTimeout(40000);
   await expect.poll(() => existsSync(cartStatePath), { timeout: 30000 }).toBe(true);

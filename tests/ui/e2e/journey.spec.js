@@ -8,7 +8,7 @@ import { ProductDetailsPage } from '../../../src/pages/ProductDetailsPage.js';
 const cartStatePath = 'tests/ui/e2e/.cart-state.json';
 
 test.describe('FR-AUTH-01;FR-CAT-30;FR-CHK-01;FR-CHK-06 authenticated journey', () => {
-  test('E2E-JOURNEY log in, browse, add to cart, reach checkout, clean up @critical', async ({ page, request }) => {
+  test('E2E-JOURNEY log in, browse, add to cart, reach checkout, clean up @critical @known-defect', async ({ page, request }) => {
     const email = process.env.TEST_USER_EMAIL;
     const password = process.env.TEST_USER_PASSWORD;
     if (!email || !password) {

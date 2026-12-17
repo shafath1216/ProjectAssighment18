@@ -117,7 +117,7 @@ test.describe('Product catalog API', () => {
     expect(prices).toEqual([...prices].sort((a, b) => b - a));
   });
 
-  test('API-04;FR-CAT-08 product list sort price asc @regression', async ({ request }) => {
+  test('API-04;FR-CAT-08 product list sort price asc @regression @known-defect', async ({ request }) => {
     const api = new ApiClient(request);
     const response = await api.get(`/products${catalog.productListQueries.tc109}`);
     expect(response.status()).toBe(200);
@@ -180,7 +180,7 @@ test.describe('Product catalog API', () => {
     expectPaginatedProductResponse(await response.json());
   });
 
-  test('API-04;FR-CAT-04;FR-CAT-08;FR-CAT-26 product list rental, sort and page @regression', async ({ request }) => {
+  test('API-04;FR-CAT-04;FR-CAT-08;FR-CAT-26 product list rental, sort and page @regression @known-defect', async ({ request }) => {
     const api = new ApiClient(request);
     const response = await api.get(`/products${catalog.productListQueries.tc117}`);
     expect(response.status()).toBe(200);

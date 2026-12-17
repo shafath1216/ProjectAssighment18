@@ -22,7 +22,7 @@ test.describe('Checkout and account', () => {
     // Guest test: must not inherit the signed-in storage state from auth setup.
     test.use({ storageState: { cookies: [], origins: [] } });
 
-    test('FR-ACC-15 guest account routes redirect to login @smoke', async ({ page }) => {
+    test('FR-ACC-15 guest account routes redirect to login @smoke @known-defect', async ({ page }) => {
       const account = new AccountPage(page);
 
       await test.step('Navigate to the protected account routes', async () => {
