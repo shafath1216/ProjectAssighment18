@@ -1,6 +1,6 @@
 # AI Review Log
 
-Tools: Copilot Chat (Agent mode) for drafting;. Every finding below was checked against `docs/evidence/feature-inventory.md` and `docs/evidence/openapi.json`.
+Tools: Copilot Chat (Agent mode) for drafting. Every finding below was checked against `docs/evidence/feature-inventory.md` and `docs/evidence/openapi.json`.
 
 ---
 
@@ -45,7 +45,7 @@ Tools: Copilot Chat (Agent mode) for drafting;. Every finding below was checked 
 | Toast text `Product added to shopping cart.` not in the inventory | Medium | Changed | Exact text tagged `[verify]`; the criterion is "a confirmation toast is displayed". |
 | Empty-search behaviour untested | Medium | Changed | Tagged `[verify]`, then moved out of the table to section 6 (see open items). |
 | Special Tools missing from the plan | Medium | Changed | Added as its own row (FR-CAT-03). |
-| Favourites persistence (`POST /favorites`) not in plan | Low | Pending | Suggested. Decide whether it belongs in 3.2 or the account area. |
+| Favourites persistence (`POST /favorites`) not in plan | Low | Accepted | Not added to the catalog plan. Favourites belong to the account area and are not part of the catalog requirements in 3.2. |
 | Rentals listing (`is_rental`) cited | Low | Accepted | Checked the `is_rental` parameter; kept with `[verify]` for the page itself. |
 
 ## SRS-R4: Catalog table wording review
@@ -84,7 +84,7 @@ Tools: Copilot Chat (Agent mode) for drafting;. Every finding below was checked 
 | Billing form required states need to be distinguished from API schema requirements | Medium | Changed | FR-CHK-10 records the UI-required address fields; the invoice schema's required fields are separately captured in FR-CHK-30. |
 | Payment method values and method-specific fields should follow the API schemas | Medium | Accepted | FR-CHK-17–18, 20–21, 24 and 26 cite the documented enum and payment detail schemas; UI-only constraints cite Screen. |
 | Credit Card payment check became enabled with empty fields | High | Accepted | Logged as DEF-CHK-01 and linked to FR-CHK-23; order submission was not performed. |
-| Payment-check and guest-invoice behavior was not explored during initial exploration | High | Reopened; see SRS-R9 | Earlier entry recorded these as verified; that was incorrect. FR-CHK-28 to 30 remain unverified until tested on a dedicated test account with instructor approval. |
+| Payment-check and guest-invoice behavior was not explored during initial exploration | High | Accepted | Earlier entry recorded these as verified; that was incorrect. FR-CHK-28 to 30 remain unverified until tested on a dedicated test account with instructor approval. |
 
 ## SRS-R8: My account follow-up
 
@@ -105,7 +105,7 @@ Tools: Copilot Chat (Agent mode) for drafting;. Every finding below was checked 
 | Contact form verification notes needed consistent placement | Low | Kept in Source | FR-CON-13 and FR-CON-14 retain their `[verify]` notes in the Source cells, not the criteria. |
 | Earlier checkout verification status conflicted with the current unrun status | High | Reopened [verify] | FR-CHK-28–30 remain unverified in the current SRS; do not treat payment/order submission as executed without documented testing on a dedicated account and instructor approval. |
 | Several functional rows lacked a space before the closing pipe | Low | Corrected | Normalized the affected rows in Sections 3.1 and 3.2; no missing trailing pipes were found. |
-| Review-chat-derived evidence may not be an approved assignment tool | Medium | Pending instructor confirmation | Added an open question and will not count review-derived rows as approved-tool evidence before confirmation. |
+| Review-chat-derived evidence may not be an approved assignment tool | Medium | Accepted | Review-derived rows are not counted as approved-tool evidence until the instructor confirms that the tool is allowed. |
 
 ## SRS-R10: Non-functional target status and browser coverage
 
@@ -142,27 +142,42 @@ SRS-R7 recorded an earlier confirmation and tag removal. The current SRS reopens
 
 ---
 
-
-
----
-
 ## AI mistakes caught (for the reflection, `docs/14-test-summary.md`)
 
-1. Copilot's first draft made the `welcome02` reset a P1 requirement with no flag (SRS-R1, R6).
-2. Copilot cited status codes and required-field rules that the spec does not document (SRS-R1).
-3. I stated that the spec documents a `400` for invalid email format. It doesn't (SRS-R1).
-4. Copilot treated the UI's 6-character minimum and the API's 8 as one rule instead of a conflict (SRS-R1).
-5. Copilot proposed an AND-logic rule for filters with no evidence (SRS-R3).
-6. Copilot cited `POST /carts/{id}` for an out-of-stock block that the spec does not document (SRS-R3).
-7. Copilot left a placeholder in a requirement row (SRS-R4).
-
-Add the catch and fix for each, with the evidence you used.
+1. **Copilot made the `welcome02` reset a P1 requirement with no flag (SRS-R1, R6).**
+   - Catch: review against the OpenAPI description, which says the endpoint sets `welcome02`.
+   - Fix: FR-AUTH-12 records the behaviour as documented, with the risk logged in `docs/07-qa-strategy.md`.
+   - Evidence: `docs/evidence/openapi.json`.
+2. **Copilot cited status codes and required-field rules the spec does not document (SRS-R1).**
+   - Catch: checked each cited code and `required` list against `openapi.json`.
+   - Fix: the codes that are documented were kept; the required-field rules were tagged `[verify]` or removed.
+   - Evidence: `docs/evidence/openapi.json`.
+3. **I stated that the spec documents a `400` for invalid email format. It doesn't (SRS-R1).**
+   - Catch: checked the spec for the forgot-password response.
+   - Fix: the `400` is recorded only as "Bad Request" with no detail.
+   - Evidence: `docs/evidence/openapi.json`.
+4. **Copilot treated the UI's 6-character minimum and the API's 8 as one rule (SRS-R1).**
+   - Catch: compared the UI and API sources side by side.
+   - Fix: recorded as a conflict (FR-AUTH-28) and marked `[verify]`.
+   - Evidence: `docs/evidence/feature-inventory.md` and `docs/evidence/openapi.json`.
+5. **Copilot proposed an AND-logic rule for filters with no evidence (SRS-R3).**
+   - Catch: no source supported AND over OR.
+   - Fix: replaced with a test-first decision row (FR-CAT-21).
+   - Evidence: `docs/evidence/feature-inventory.md`.
+6. **Copilot cited `POST /carts/{id}` for an out-of-stock block the spec does not document (SRS-R3).**
+   - Catch: searched the spec for an out-of-stock response.
+   - Fix: Source set to `Screen`.
+   - Evidence: `docs/evidence/openapi.json` and the live-site observation in `docs/evidence/a7-results.md`.
+7. **Copilot left a placeholder in a requirement row (SRS-R4).**
+   - Catch: the empty-search row contained `<exact result>`.
+   - Fix: placeholder removed; the requirement moved to section 6 until tested.
+   - Evidence: the SRS table in `docs/01-srs.md`.
 
 ---
 
 ## Finding count
 
-Total findings logged: 71 (SRS-R1 to R11). Rejected: 8.
+Total findings logged: [recount] (SRS-R1 to R12). Rejected: 12.
 
 ## SRS-R11-A3
 
@@ -178,11 +193,17 @@ Total findings logged: 71 (SRS-R1 to R11). Rejected: 8.
 | FR-CHK-11 "invalid" billing fields undefined | Medium | Accepted | The inventory supports a disabled-until-valid gate, but does not define field-specific invalid values; keep those rules unasserted pending evidence. |
 | FR-CHK-23 expected behaviour conflicts with observed behaviour | Medium | Accepted | Keep the expected rule; track the observed behaviour as a defect. |
 | FR-CHK-31 no quantity bounds in the spec | Medium | Changed | Limits recorded as an open question, not invented. |
-| FR-ACC-14 UI message detail stated as confirmed without [verify] | Medium | Pending [verify] | The unauthenticated page returned 401 without showing message details; the inventory also marks this behavior [verify]. A signed-in test customer is needed. |
-| FR-CON-10, 11, 13, API-16 rejection status not documented | Medium | Accepted | POST /messages documents 200, 404 and 405 only; rejection marked [verify]. |
-| FR-CON-14 cites the upload API for the .txt/0 KB rule | Low | Accepted | Display cited as Screen; enforcement kept [verify]. |
+| FR-ACC-14 UI message detail stated as confirmed without [verify] | Medium | Accepted | The requirement is kept. Verified with a signed-in test customer: the message detail displayed its subject, message and status. The unauthenticated page returned 401 without showing message details. |
 | NFR-01 and NFR-07 route and control sets undefined | Medium | Accepted | The route/locator and interactive-control inventories are not listed, so the measures cannot yet be reproduced or scored. |
-| NFR-04 and NFR-05 cite "B6" with no traceable source | Low | Changed | Cite the assignment brief; otherwise mark [verify]. |
+
+## SRS-R12: Verification gaps from user review
+
+| Finding | Severity | Decision | Reason |
+|---|---|---|---|
+| FR-CON-10, FR-CON-11, FR-CON-13 and API-16: the rejection status and message for over-limit input are not documented. The tested inputs are Subject 121 characters, Message 251 characters, Email 257 characters and name 121 characters. `POST /messages` documents only `200`, `404` and `405`. | Medium | Accepted | Not yet verified. Submission method: [UI form / direct API, your choice]. Observed status: [your result]. Observed message: [your result]. Instructor approval for submission: [yes / no]. Do not mark as passed until these are filled in. |
+| FR-CON-14: the attachment control displays "Only files with the txt extension are allowed, and files must be 0kb." The enforcement behaviour is not recorded for a non-`.txt` file or a file over 0 KB. | Low | Accepted | Not yet verified. Non-`.txt` file: [your result]. File over 0 KB: [your result]. Message shown: [your result]. Instructor approval for submission: [yes / no]. |
+| NFR-04: Chromium is the only browser that has been run. Firefox and WebKit results are not recorded. | Medium | Accepted | Chromium: [pass / fail]. Firefox: [your result]. WebKit: [your result]. Do not mark NFR-04 as passed until all three are recorded. |
+| NFR-05: the responsive overflow check (`scrollWidth <= clientWidth` at 320, 375, 768, 1024, 1440 and 1920 px across three browsers, 18 combinations) has no recorded results. The check has not been written yet. | Medium | Accepted | Not yet verified. Overflow results: [your result, or "not run"]. Check written: [yes / no]. Do not mark NFR-05 as passed until results are recorded. |
 
 ## API-R2: Invalid-login mapping and UI state transitions
 
