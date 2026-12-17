@@ -1,5 +1,11 @@
 // @ts-check
+import fs from 'node:fs';
 import { defineConfig, devices } from '@playwright/test';
+
+// Load local .env when present; CI supplies these as secrets.
+if (fs.existsSync('.env') && process.loadEnvFile) {
+  process.loadEnvFile('.env');
+}
 
 /**
  * Read environment variables from file.

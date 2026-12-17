@@ -1,0 +1,16 @@
+{
+  "name": "projectassignment18",
+  "version": "1.0.0",
+  "description": "",
+  "main": "index.js",
+  "scripts": {},
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "devDependencies": {
+    "@axe-core/playwright": "^4.14.1",
+    "@playwright/cli": "^0.1.26",
+    "@playwright/test": "^1.66.0",
+    "@types/node": "^26.6.12"
+  }
+}
