@@ -32,4 +32,16 @@
   - Reason: Price-order check (`expect.poll`, 5 s default) timed out on about 1 in 5 runs. Cause not yet confirmed. Quarantined with `@flaky-risk`; listed for explanation in B8.
   - Where it runs: locally and in the three B8 runs; excluded from CI only.
 
+### Not yet classified: API-04/FR-CAT-07 price sort
+
+- `tests/api/product-list.spec.js:110` failed in two full runs and passed when run alone.
+- Cause under investigation: the failure occurs when a product with `co2_rating: null` appears on the first page.
+- Classification is pending a check of the `co2_rating` schema in `docs/evidence/openapi.json`.
+
+## Test data
+
+- The live catalog contains products whose names start with "qa-" and descriptions start with "Created by automated tests".
+- Example product ID: `01MA1DXRXW3R0CGS56G7KZS729`.
+- The test that created these products is not yet confirmed.
+
 **CI scope [verify]:** The new `tests.yml` excludes these tags. The existing `playwright.yml` still runs the unfiltered suite on pushes and pull requests; it was left unchanged as requested, so these tests remain included in that workflow.

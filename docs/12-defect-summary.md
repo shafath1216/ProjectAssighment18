@@ -3,6 +3,7 @@
 | ID | Title | Related requirement | Status | Evidence |
 |----|-------|---------------------|--------|----------|
 | DEF-01 | Language selector accessible name does not include visible text | NFR-06 | Open | Axe result in [11-execution-report.md](./11-execution-report.md); test in [accessibility.spec.js](../tests/ui/accessibility.spec.js). |
+| DEF-02 | Product list may contain null CO₂ ratings | API-04; FR-CAT-07 | Candidate. Pending check of docs/evidence/openapi.json co2_rating schema. | TODO |
 | DEF-CHK-01 | Credit Card payment check is enabled while all fields are empty | FR-CHK-23 | Open | Exploratory observation recorded in [feature-inventory.md](./evidence/feature-inventory.md), Step 4: Payment. A screenshot or trace showing this specific state has not been captured. |
 | DEF-CHK-02 | Checkout logs an error when cart state is null (candidate) | FR-CHK-23 | Candidate; unconfirmed | [a7-FR-CHK-23.png](./evidence/a7-FR-CHK-23.png); console: `TypeError: Cannot read properties of null (reading 'cart_items')`. |
 
@@ -15,6 +16,16 @@
 - **Actual:** The button has `aria-label="Select language"` while its visible text is "EN".
 - **Evidence:** Axe result in [11-execution-report.md](./11-execution-report.md); automated check in [accessibility.spec.js](../tests/ui/accessibility.spec.js).
 - **GitHub Issue:** TODO.
+
+## DEF-02 — Product list co2_rating null (candidate)
+
+- **Related requirements:** API-04; FR-CAT-07.
+- **Severity:** TBD.
+- **Status:** Candidate. Pending check of docs/evidence/openapi.json co2_rating schema.
+- **Steps to reproduce:** Run API-04 in `tests/api/product-list.spec.js` (line 110) against `GET /products`; observe a product with `co2_rating: null`.
+- **Expected:** The test expects `co2_rating` to be a string; the intended schema contract is pending the OpenAPI check.
+- **Actual:** `GET /products` returns `co2_rating: null` for some products.
+- **Evidence:** TODO.
 
 ## DEF-CHK-01 — Credit Card payment check enabled with empty fields
 
