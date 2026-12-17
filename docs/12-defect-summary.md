@@ -15,7 +15,7 @@
 - **Expected:** The accessible name includes the visible text "EN", as required by WCAG 2.5.3.
 - **Actual:** The button has `aria-label="Select language"` while its visible text is "EN".
 - **Evidence:** Axe result in [11-execution-report.md](./11-execution-report.md); automated check in [accessibility.spec.js](../tests/ui/accessibility.spec.js).
-- **GitHub Issue:** TODO.
+- **GitHub Issue:** [shafath1216/ProjectAssighment18#1](https://github.com/shafath1216/ProjectAssighment18/issues/1)
 
 ## DEF-02 — Product list co2_rating null (candidate)
 
@@ -27,6 +27,7 @@
 - **Actual:** `GET /products` returns `co2_rating: null` for some products.
 - **B8 evidence:** `API-04;FR-CAT-07 product list sort price desc` failed in runs 1, 2, and 3. The affected product was `qa-rmxr89yha Awesome Cotton Fish`, ID `01ma1dxrxw3r0cgs56g7kzs729`.
 - **Evidence:** [B8 three full runs](./11-execution-report.md#b8-three-full-runs).
+- **GitHub Issue:** [shafath1216/ProjectAssighment18#2](https://github.com/shafath1216/ProjectAssighment18/issues/2)
 
 ## DEF-CHK-01 — Credit Card payment check enabled with empty fields
 
@@ -36,6 +37,7 @@
 - **Impact:** A user can attempt payment checking without entering the required Credit Card details.
 - **Order status:** No payment check or order submission was performed for this defect report.
 - **Evidence note:** Capture a screenshot or trace of the enabled button with empty fields if the behavior is safely reproducible.
+- **GitHub Issue:** [shafath1216/ProjectAssighment18#3](https://github.com/shafath1216/ProjectAssighment18/issues/3)
 
 ## DEF-CHK-02 — Checkout console error when cart state is null (candidate)
 
