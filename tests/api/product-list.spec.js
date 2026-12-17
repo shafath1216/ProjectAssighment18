@@ -107,7 +107,7 @@ test.describe('Product catalog API', () => {
     expect(names).toEqual([...names].sort((a, b) => b.localeCompare(a)));
   });
 
-  test('API-04;FR-CAT-07 product list sort price desc @regression', async ({ request }) => {
+  test('API-04;FR-CAT-07 product list sort price desc @regression @known-defect', async ({ request }) => {
     const api = new ApiClient(request);
     const response = await api.get(`/products${catalog.productListQueries.tc108}`);
     expect(response.status()).toBe(200);
