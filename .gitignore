@@ -14,3 +14,4 @@ node_modules/
 # Playwright CLI output (may contain credentials)
 .playwright-cli/
 storage-state.json
+tests/ui/e2e/.cart-state.json
