@@ -13,3 +13,4 @@ node_modules/
 !.env.example
 # Playwright CLI output (may contain credentials)
 .playwright-cli/
+storage-state.json
