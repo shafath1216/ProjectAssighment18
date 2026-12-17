@@ -3,9 +3,9 @@ import { BasePage } from './BasePage.js';
 export class ProductDetailsPage extends BasePage {
   constructor(page) {
     super(page);
-    this.productTitle = page.getByRole('heading', { name: 'Combination Pliers', exact: true });
+    this.productTitle = (productName) => page.getByRole('heading', { name: productName, exact: true });
     this.price = page.getByText('$14.15', { exact: true });
-    this.productImage = page.getByRole('img', { name: 'Combination Pliers', exact: true });
+    this.productImage = (productName) => page.getByRole('img', { name: productName, exact: true });
     this.categoryPill = page.getByText('Pliers', { exact: true });
     this.brandPill = page.getByText('ForgeFlex Tools', { exact: true });
     // [verify] no accessible name found in A7; description locator omitted

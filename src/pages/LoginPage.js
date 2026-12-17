@@ -4,7 +4,7 @@ export class LoginPage extends BasePage {
   constructor(page) {
     super(page);
     this.emailInput = page.getByLabel('Email address');
-    this.passwordInput = page.getByLabel('Password');
+    this.passwordInput = page.getByLabel('Password *', { exact: true });
     this.loginButton = page.getByRole('button', { name: 'Login', exact: true });
   }
 
