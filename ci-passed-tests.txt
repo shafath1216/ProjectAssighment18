@@ -1,0 +1,57 @@
+﻿Listing tests:
+  [chromium] ÔÇ║ api\categories-brands.spec.js:6:3 ÔÇ║ Catalog filters API ÔÇ║ FR-CAT-02;FR-CAT-18;FR-CAT-19;FR-CAT-20 category list for navigation and filters @critical
+  [chromium] ÔÇ║ api\categories-brands.spec.js:25:3 ÔÇ║ Catalog filters API ÔÇ║ FR-CAT-22;FR-CAT-23 brand list for catalog filters @regression
+  [chromium] ÔÇ║ api\login-invalid.spec.js:6:3 ÔÇ║ Authentication API ÔÇ║ FR-AUTH-04 invalid login response @critical
+  [chromium] ÔÇ║ api\product-detail.spec.js:33:3 ÔÇ║ Product detail API ÔÇ║ API-05;FR-CAT-30 product detail existing ID @critical
+  [chromium] ÔÇ║ api\product-detail.spec.js:41:3 ÔÇ║ Product detail API ÔÇ║ API-05 product detail unknown ID @regression
+  [chromium] ÔÇ║ api\product-detail.spec.js:47:3 ÔÇ║ Product detail API ÔÇ║ FR-CAT-38 related products for an existing product @regression
+  [chromium] ÔÇ║ api\product-list.spec.js:30:3 ÔÇ║ Product catalog API ÔÇ║ API-04;FR-CAT-01 product list default response @critical
+  [chromium] ÔÇ║ api\product-list.spec.js:37:3 ÔÇ║ Product catalog API ÔÇ║ API-04;FR-CAT-22 product list by brand identifier @regression
+  [chromium] ÔÇ║ api\product-list.spec.js:53:3 ÔÇ║ Product catalog API ÔÇ║ API-04;FR-CAT-04 product list rental flag true @regression
+  [chromium] ÔÇ║ api\product-list.spec.js:61:3 ÔÇ║ Product catalog API ÔÇ║ API-04;FR-CAT-04 product list rental flag false @regression
+  [chromium] ÔÇ║ api\product-list.spec.js:69:3 ÔÇ║ Product catalog API ÔÇ║ API-04 product list documented price range @regression
+  [chromium] ÔÇ║ api\product-list.spec.js:76:3 ÔÇ║ Product catalog API ÔÇ║ API-04;FR-CAT-13;FR-CAT-14 product list default price range @critical
+  [chromium] ÔÇ║ api\product-list.spec.js:83:3 ÔÇ║ Product catalog API ÔÇ║ API-04;FR-CAT-12 product list price-control bounds @regression
+  [chromium] ÔÇ║ api\product-list.spec.js:90:3 ÔÇ║ Product catalog API ÔÇ║ API-04;FR-CAT-05 product list sort name asc @regression
+  [chromium] ÔÇ║ api\product-list.spec.js:100:3 ÔÇ║ Product catalog API ÔÇ║ API-04;FR-CAT-06 product list sort name desc @regression
+  [chromium] ÔÇ║ api\product-list.spec.js:130:3 ÔÇ║ Product catalog API ÔÇ║ API-04;FR-CAT-26 product list first page @regression
+  [chromium] ÔÇ║ api\product-list.spec.js:139:3 ÔÇ║ Product catalog API ÔÇ║ API-04;FR-CAT-26 product list second page @regression
+  [chromium] ÔÇ║ api\product-list.spec.js:148:3 ÔÇ║ Product catalog API ÔÇ║ API-04;FR-CAT-22 product list brand plus name sort @regression
+  [chromium] ÔÇ║ api\product-list.spec.js:155:3 ÔÇ║ Product catalog API ÔÇ║ API-04;FR-CAT-18 product list category plus price sort @regression
+  [chromium] ÔÇ║ api\product-list.spec.js:162:3 ÔÇ║ Product catalog API ÔÇ║ API-04;FR-CAT-04;FR-CAT-26 product list rental plus page @regression
+  [chromium] ÔÇ║ api\product-list.spec.js:169:3 ÔÇ║ Product catalog API ÔÇ║ API-04;FR-CAT-26 product list price range plus page @regression
+  [chromium] ÔÇ║ api\product-list.spec.js:176:3 ÔÇ║ Product catalog API ÔÇ║ API-04;FR-CAT-18;FR-CAT-22 product list brand and category IDs @regression
+  [chromium] ÔÇ║ api\product-search.spec.js:24:3 ÔÇ║ Product search API ÔÇ║ FR-CAT-15 product search exact name @critical
+  [chromium] ÔÇ║ api\product-search.spec.js:33:3 ÔÇ║ Product search API ÔÇ║ FR-CAT-15 product search partial name @critical
+  [chromium] ÔÇ║ api\product-search.spec.js:44:3 ÔÇ║ Product search API ÔÇ║ FR-CAT-15 product search no-match query shape @regression
+  [chromium] ÔÇ║ api\product-search.spec.js:51:3 ÔÇ║ Product search API ÔÇ║ FR-CAT-15 product search second page @critical
+  [chromium] ÔÇ║ ui\catalog-filters.spec.js:5:3 ÔÇ║ Product catalog ÔÇ║ FR-CAT-03 Special Tools navigation @regression
+  [chromium] ÔÇ║ ui\catalog-filters.spec.js:16:3 ÔÇ║ Product catalog ÔÇ║ FR-CAT-04 Rentals listing @smoke
+  [chromium] ÔÇ║ ui\catalog-filters.spec.js:28:3 ÔÇ║ Product catalog ÔÇ║ FR-CAT-12 price range boundaries @regression
+  [chromium] ÔÇ║ ui\catalog-filters.spec.js:38:3 ÔÇ║ Product catalog ÔÇ║ FR-CAT-05;FR-CAT-06 ascending and descending name sort @regression
+  [chromium] ÔÇ║ ui\catalog.spec.js:6:3 ÔÇ║ Product catalog ÔÇ║ FR-CAT-01;FR-CAT-28;FR-CAT-29 catalog card data @smoke
+  [chromium] ÔÇ║ ui\catalog.spec.js:26:3 ÔÇ║ Product catalog ÔÇ║ FR-CAT-02 main category navigation @smoke
+  [chromium] ÔÇ║ ui\catalog.spec.js:37:3 ÔÇ║ Product catalog ÔÇ║ FR-CAT-13;FR-CAT-14 default price range @critical
+  [chromium] ÔÇ║ ui\catalog.spec.js:47:3 ÔÇ║ Product catalog ÔÇ║ FR-CAT-15 search matching products @smoke
+  [chromium] ÔÇ║ ui\catalog.spec.js:59:3 ÔÇ║ Product catalog ÔÇ║ FR-CAT-17 no-results search state @smoke
+  [chromium] ÔÇ║ ui\catalog.spec.js:73:3 ÔÇ║ Product catalog ÔÇ║ FR-CAT-16 clear search restores the catalog search state @regression
+  [chromium] ÔÇ║ ui\catalog.spec.js:96:3 ÔÇ║ Product catalog ÔÇ║ FR-CAT-26 numbered and next pagination @regression
+  [chromium] ÔÇ║ ui\checkout-and-account.spec.js:6:3 ÔÇ║ Checkout and account ÔÇ║ FR-CHK-01 checkout stepper order @smoke
+  [chromium] ÔÇ║ ui\contact.spec.js:5:3 ÔÇ║ Contact form ÔÇ║ FR-CON-01;FR-CON-12 contact form controls @smoke
+  [chromium] ÔÇ║ ui\contact.spec.js:19:3 ÔÇ║ Contact form ÔÇ║ FR-CON-02 subject options @regression
+  [chromium] ÔÇ║ ui\contact.spec.js:33:3 ÔÇ║ Contact form ÔÇ║ FR-CON-03;FR-CON-04;FR-CON-05;FR-CON-06;FR-CON-07 empty form required-field validation @smoke
+  [chromium] ÔÇ║ ui\contact.spec.js:46:3 ÔÇ║ Contact form ÔÇ║ FR-CON-14 attachment file-rule text @regression
+  [chromium] ÔÇ║ ui\home-page.spec.js:4:3 ÔÇ║ Baseline ÔÇ║ FR-CAT-01 home page loads @smoke
+  [chromium] ÔÇ║ ui\login.spec.js:6:3 ÔÇ║ Login and registration ÔÇ║ FR-AUTH-02;FR-AUTH-03 empty login fields @smoke
+  [chromium] ÔÇ║ ui\login.spec.js:16:3 ÔÇ║ Login and registration ÔÇ║ FR-AUTH-08;FR-AUTH-09 login registration and recovery links @smoke
+  [chromium] ÔÇ║ ui\login.spec.js:32:3 ÔÇ║ Login and registration ÔÇ║ FR-AUTH-11 password recovery empty email @smoke
+  [chromium] ÔÇ║ ui\login.spec.js:39:3 ÔÇ║ Login and registration ÔÇ║ FR-AUTH-04 invalid credentials reject without a token @critical
+  [chromium] ÔÇ║ ui\product-details-more.spec.js:5:3 ÔÇ║ Product details ÔÇ║ FR-CAT-32 specifications table @regression
+  [chromium] ÔÇ║ ui\product-details-more.spec.js:19:3 ÔÇ║ Product details ÔÇ║ FR-CAT-37 out-of-stock social controls remain enabled @regression
+  [chromium] ÔÇ║ ui\product-details-more.spec.js:32:3 ÔÇ║ Product details ÔÇ║ FR-CAT-38 related products @regression
+  [chromium] ÔÇ║ ui\product-details.spec.js:17:3 ÔÇ║ Product details ÔÇ║ FR-CAT-30 product card navigation @smoke
+  [chromium] ÔÇ║ ui\product-details.spec.js:25:3 ÔÇ║ Product details ÔÇ║ FR-CAT-31 main product information @smoke
+  [chromium] ÔÇ║ ui\product-details.spec.js:49:5 ÔÇ║ Product details ÔÇ║ In-stock product quantity ÔÇ║ FR-CAT-33;FR-CAT-34 quantity initial and decrease boundary @smoke
+  [chromium] ÔÇ║ ui\product-details.spec.js:60:5 ÔÇ║ Product details ÔÇ║ In-stock product quantity ÔÇ║ FR-CAT-35 quantity increase @smoke
+  [chromium] ÔÇ║ ui\product-details.spec.js:72:3 ÔÇ║ Product details ÔÇ║ FR-CAT-36;FR-CAT-41 out-of-stock unavailable controls @smoke
+Total: 55 tests in 13 files
